@@ -20,13 +20,13 @@ export const LIMITS = {
 };
 
 export function models(key: string): Models {
-  const model = (role: "WRITE" | "CHECK", usual: string) => {
+  const model = (role: "WRITE" | "CHECK", usual: string, spare: string) => {
     const main = gemini(key, setting(`AI_MODEL_${role}`) ?? usual);
-    const backup = setting(`AI_MODEL_${role}_BACKUP`);
-    return backup ? withBackup(main, gemini(key, backup)) : main;
+    const backup = setting(`AI_MODEL_${role}_BACKUP`) ?? spare;
+    return backup === "off" ? main : withBackup(main, gemini(key, backup));
   };
   // The four models must all differ, or the second check stops being independent.
-  return { write: model("WRITE", "gemini-4-hydrogen"), check: model("CHECK", "gemini-3.8-flash") };
+  return { write: model("WRITE", "gemini-4-hydrogen", "gemini-3-flash-preview"), check: model("CHECK", "gemini-3.8-flash", "gemini-3.5-flash-lite") };
 }
 
 let ready: Promise<Sql> | undefined;
