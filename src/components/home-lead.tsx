@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { nextUp, percent, practiceHref, retryList, summarise, WEAK, weakTopics, type CatalogueTopic } from "@/lib/stats";
+import { nextUp, percent, practiceHref, retryList, summarise, topicHref, WEAK, weakTopics, type CatalogueTopic } from "@/lib/stats";
 import { LEVELS } from "@/lib/types";
-import { useProgress } from "@/lib/use-progress";
+import { useCatalogue, useProgress } from "@/lib/use-progress";
 import { WeakList } from "./progress-view";
 import { ButtonLink, Card } from "./ui";
 
 const levelName = (id: string) => LEVELS.find((l) => l.id === id)!.label;
 
 /** The gradient panel: one tap into the next question. */
-export function HomeLead({ topics }: { topics: CatalogueTopic[] }) {
+export function HomeLead({ topics: builtIn }: { topics: CatalogueTopic[] }) {
+  const topics = useCatalogue(builtIn);
   const progress = useProgress();
   const attempts = progress?.attempts ?? [];
   const next = nextUp(topics, attempts);
@@ -44,7 +45,7 @@ export function HomeLead({ topics }: { topics: CatalogueTopic[] }) {
         </ButtonLink>
         {next && (
           <Link
-            href={`/topics/${next.topic.slug}`}
+            href={topicHref(next.topic.slug)}
             className="flex min-h-11 items-center font-medium underline decoration-1 underline-offset-4 hover:decoration-2"
           >
             Read the lesson
@@ -56,7 +57,8 @@ export function HomeLead({ topics }: { topics: CatalogueTopic[] }) {
 }
 
 /** Weak areas and retry list, once there is something to show. The rest of the page waits so it never jumps. */
-export function HomeBody({ topics, children }: { topics: CatalogueTopic[]; children: React.ReactNode }) {
+export function HomeBody({ topics: builtIn, children }: { topics: CatalogueTopic[]; children: React.ReactNode }) {
+  const topics = useCatalogue(builtIn);
   const progress = useProgress();
   const attempts = progress?.attempts ?? [];
   const weak = weakTopics(topics, attempts);

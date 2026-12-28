@@ -1,10 +1,11 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { PracticeQuestion } from "@/lib/catalogue";
 import { focusSet, newSet, resumeSet } from "@/lib/open-set";
-import { getProgress, loadSet } from "@/lib/progress";
+import { getProgress, loadSet, rememberTopic } from "@/lib/progress";
+import type { CatalogueTopic } from "@/lib/stats";
 import { useProgress } from "@/lib/use-progress";
 import { PracticeSkeleton } from "./practice-frame";
 import { PracticeSet } from "./practice-set";
@@ -14,13 +15,15 @@ type Props = {
   label: string;
   next?: { href: string; label: string };
   exit: { href: string; label: string };
+  /** An AI topic, which this browser must remember to show it in Progress. */
+  remember?: CatalogueTopic;
 };
 
 export function LevelPractice(props: Props) {
   return useProgress() ? <Level {...props} /> : <PracticeSkeleton />;
 }
 
-function Level({ questions, label, next, exit }: Props) {
+function Level({ questions, label, next, exit, remember }: Props) {
   const params = useSearchParams();
   const [start] = useState(() => {
     const { attempts } = getProgress();
@@ -31,5 +34,8 @@ function Level({ questions, label, next, exit }: Props) {
     if (params.has("continue") || params.has("set")) return resumeSet(questions, label, attempts);
     return newSet(questions, label, attempts);
   });
+  useEffect(() => {
+    if (remember) rememberTopic(remember);
+  }, [remember]);
   return <PracticeSet start={start} questions={questions} next={next} exit={exit} />;
 }

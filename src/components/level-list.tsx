@@ -12,6 +12,7 @@ export function LevelList({ topic }: { topic: CatalogueTopic }) {
     <ul className="mt-4 divide-y divide-line">
       {LEVELS.map((l) => {
         const { done, skipped, total } = levelDone(topic, l.id, attempts);
+        if (!total) return null; // An AI topic can lose a whole level to the second check.
         const seen = done + skipped;
         const action = seen === total ? "Again" : seen ? "Continue" : "Start";
         return (

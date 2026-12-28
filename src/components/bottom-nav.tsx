@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChartNoAxesColumn, House, LibraryBig } from "lucide-react";
+import { Calculator, ChartNoAxesColumn, House, LibraryBig } from "lucide-react";
 import { isCurrent, links } from "./nav-links";
 
-const icons = { "/": House, "/topics": LibraryBig, "/progress": ChartNoAxesColumn };
+const icons = { "/": House, "/topics": LibraryBig, "/solve": Calculator, "/progress": ChartNoAxesColumn };
 
 /** Phones only. Hidden while practising, where the answer bar takes its place. */
 export function BottomNav() {
@@ -18,7 +18,7 @@ export function BottomNav() {
         aria-label="Main"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] sm:hidden"
       >
-        <ul className="grid grid-cols-3">
+        <ul className="grid grid-cols-4">
           {links.map(({ href, label }) => {
             const Icon = icons[href];
             return (

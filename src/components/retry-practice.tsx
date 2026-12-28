@@ -6,7 +6,7 @@ import type { PracticeQuestion } from "@/lib/catalogue";
 import { newSet } from "@/lib/open-set";
 import { getProgress, loadSet, type OpenSet } from "@/lib/progress";
 import { retryList, type CatalogueTopic } from "@/lib/stats";
-import { useProgress } from "@/lib/use-progress";
+import { useCatalogue, useProgress } from "@/lib/use-progress";
 import { useQuestions } from "@/lib/use-questions";
 import { PracticeSkeleton } from "./practice-frame";
 import { PracticeSet } from "./practice-set";
@@ -18,7 +18,8 @@ export function RetryPractice({ topics }: { topics: CatalogueTopic[] }) {
   return useProgress() ? <Batch topics={topics} /> : <PracticeSkeleton />;
 }
 
-function Batch({ topics }: { topics: CatalogueTopic[] }) {
+function Batch({ topics: builtIn }: { topics: CatalogueTopic[] }) {
+  const topics = useCatalogue(builtIn);
   const params = useSearchParams();
   // Fixed when the page opens: answering correctly must not change the set.
   const [open] = useState(() => loadSet(params.get("set")));

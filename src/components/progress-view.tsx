@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { Download, Upload } from "lucide-react";
+import { isAiSlug } from "@/lib/ai/names";
 import { exportProgress, importProgress, MAX_IMPORT_BYTES, type Attempt } from "@/lib/progress";
 import {
   allTopicStats,
@@ -11,6 +12,7 @@ import {
   practiceHref,
   retryList,
   summarise,
+  topicHref,
   WEAK,
   weakestLevel,
   weakTopics,
@@ -18,15 +20,16 @@ import {
   type TopicStats,
 } from "@/lib/stats";
 import { LEVELS } from "@/lib/types";
-import { useProgress } from "@/lib/use-progress";
+import { useCatalogue, useProgress } from "@/lib/use-progress";
 import { useQuestions } from "@/lib/use-questions";
 import { Button, ButtonLink, Card, Html } from "./ui";
 
 export const weakReason = (s: TopicStats) =>
   s.lowAccuracy && s.slow ? "Low accuracy and slow" : s.lowAccuracy ? "Low accuracy" : "Slow";
 
-export function ProgressView({ topics }: { topics: CatalogueTopic[] }) {
+export function ProgressView({ topics: builtIn }: { topics: CatalogueTopic[] }) {
   const progress = useProgress();
+  const topics = useCatalogue(builtIn);
   if (!progress) return <Card className="min-h-96" aria-busy aria-label="Loading progress" />;
 
   const { attempts, saved } = progress;
@@ -78,11 +81,11 @@ export function ProgressView({ topics }: { topics: CatalogueTopic[] }) {
                   className="grid gap-x-4 gap-y-1 py-4 sm:grid-cols-[minmax(0,1fr)_7rem_8rem_11rem] sm:items-center"
                 >
                   <span className="mb-1 sm:mb-0">
-                    <Link href={`/topics/${s.topic.slug}`} className="text-lg font-semibold underline-offset-4 hover:underline">
+                    <Link href={topicHref(s.topic.slug)} className="text-lg font-semibold underline-offset-4 hover:underline">
                       {s.topic.title}
                     </Link>
                     <span className="block text-[0.9375rem] text-muted tabular-nums">
-                      {s.done} of {s.topic.questions.length} questions done
+                      {s.done} of {s.topic.questions.length} questions done{isAiSlug(s.topic.slug) && ", AI-generated"}
                     </span>
                   </span>
                   <Cell label="Accuracy" value={percent(s.accuracy)} />

@@ -1,3 +1,4 @@
+import type { CatalogueTopic } from "./stats";
 import type { Level } from "./types";
 
 /**
@@ -25,6 +26,8 @@ export type Attempt = {
 
 export type Progress = {
   attempts: Attempt[];
+  /** AI topics practised here. The built-in ones are part of the site, so they are not kept. */
+  topics: CatalogueTopic[];
   showTimer: boolean;
   /** False when the browser refuses to store anything, e.g. storage is full or blocked. */
   saved: boolean;
@@ -51,17 +54,31 @@ function toAttempt(v: unknown): Attempt | null {
   return { id, q, topic, level, result, ms: Math.min(ms, MAX_MS), at };
 }
 
+function toTopic(v: unknown): CatalogueTopic | null {
+  if (!isObject(v) || !isText(v.slug) || !/^ai-[a-z0-9-]+$/.test(v.slug) || !isText(v.title) || !Array.isArray(v.questions)) return null;
+  const questions = v.questions.slice(0, 50).flatMap((q) =>
+    isObject(q) && isText(q.id) && (q.level === "easy" || q.level === "medium" || q.level === "hard") ? [{ id: q.id, level: q.level as Level }] : [],
+  );
+  return questions.length ? { slug: v.slug, title: v.title, questions } : null;
+}
+const toTopics = (v: unknown) => (Array.isArray(v) ? v.map(toTopic).filter((x) => x !== null) : []);
+
+export const mergeTopics = (a: CatalogueTopic[], b: CatalogueTopic[]) => [
+  ...a,
+  ...b.filter((x, i) => ![...a, ...b.slice(0, i)].some((y) => y.slug === x.slug)),
+];
+
 export function mergeAttempts(a: Attempt[], b: Attempt[]): Attempt[] {
   const byId = new Map(a.map((x) => [x.id, x]));
   for (const x of b) if (!byId.has(x.id)) byId.set(x.id, x);
   return [...byId.values()].sort((x, y) => x.at - y.at || (x.id < y.id ? -1 : 1));
 }
 
-export function serialise(attempts: Attempt[], now = Date.now()): string {
-  return JSON.stringify({ app: APP, version: VERSION, exportedAt: new Date(now).toISOString(), attempts }, null, 1);
+export function serialise(attempts: Attempt[], topics: CatalogueTopic[] = [], now = Date.now()): string {
+  return JSON.stringify({ app: APP, version: VERSION, exportedAt: new Date(now).toISOString(), topics, attempts }, null, 1);
 }
 
-export type ParseResult = { ok: true; attempts: Attempt[]; unreadable: number } | { ok: false; error: string };
+export type ParseResult = { ok: true; attempts: Attempt[]; topics: CatalogueTopic[]; unreadable: number } | { ok: false; error: string };
 
 export function parseExport(text: string): ParseResult {
   let data: unknown;
@@ -77,12 +94,12 @@ export function parseExport(text: string): ParseResult {
   const attempts = data.attempts.map(toAttempt).filter((x) => x !== null);
   if (data.attempts.length > 0 && attempts.length === 0)
     return { ok: false, error: "The answers in this file are damaged, so nothing was imported." };
-  return { ok: true, attempts, unreadable: data.attempts.length - attempts.length };
+  return { ok: true, attempts, topics: toTopics(data.topics), unreadable: data.attempts.length - attempts.length };
 }
 
 // ---------- Browser store ----------
 
-const EMPTY: Progress = { attempts: [], showTimer: true, saved: true };
+const EMPTY: Progress = { attempts: [], topics: [], showTimer: true, saved: true };
 let current: Progress | null = null;
 const listeners = new Set<() => void>();
 
@@ -99,6 +116,7 @@ function read(): Progress {
     if (isObject(data) && data.version === VERSION && Array.isArray(data.attempts))
       return {
         attempts: data.attempts.map(toAttempt).filter((x) => x !== null),
+        topics: toTopics(data.topics),
         showTimer: data.showTimer !== false,
         saved: true,
       };
@@ -116,7 +134,7 @@ function update(change: (p: Progress) => Partial<Progress>) {
   const latest = current && !current.saved ? current : read();
   const next = { ...latest, ...change(latest) };
   try {
-    localStorage.setItem(KEY, JSON.stringify({ version: VERSION, showTimer: next.showTimer, attempts: next.attempts }));
+    localStorage.setItem(KEY, JSON.stringify({ version: VERSION, showTimer: next.showTimer, topics: next.topics, attempts: next.attempts }));
     next.saved = true;
   } catch {
     next.saved = false; // Still usable until the page closes.
@@ -149,11 +167,17 @@ export function recordAttempt(a: Omit<Attempt, "id" | "at">) {
   update((p) => ({ attempts: [...p.attempts, { ...a, ms: Math.min(Math.round(a.ms), MAX_MS), id, at }] }));
 }
 
+/** Keeps the outline of an AI topic, so progress and the retry list know its name and questions. */
+export function rememberTopic(topic: CatalogueTopic) {
+  if (getProgress().topics.some((t) => t.slug === topic.slug)) return;
+  update((p) => ({ topics: mergeTopics(p.topics, [topic]) }));
+}
+
 export function setShowTimer(showTimer: boolean) {
   update(() => ({ showTimer }));
 }
 
-export const exportProgress = () => serialise(getProgress().attempts);
+export const exportProgress = () => serialise(getProgress().attempts, getProgress().topics);
 
 // ---------- The set being practised ----------
 
@@ -207,7 +231,7 @@ export function importProgress(text: string): { ok: true; added: number; already
   update((p) => {
     const attempts = mergeAttempts(p.attempts, parsed.attempts);
     added = attempts.length - p.attempts.length;
-    return { attempts };
+    return { attempts, topics: mergeTopics(p.topics, parsed.topics) };
   });
   return { ok: true, added, already: parsed.attempts.length - added, unreadable: parsed.unreadable };
 }

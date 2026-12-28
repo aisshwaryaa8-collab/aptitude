@@ -1,4 +1,5 @@
 import type { Attempt } from "./progress";
+import { isAiSlug } from "./ai/names";
 import type { Level } from "./types";
 
 /** Practice targets chosen for this site. They are not any company's limits. */
@@ -128,9 +129,11 @@ export function nextUp(topics: CatalogueTopic[], attempts: Attempt[]): NextUp | 
   return null;
 }
 
+export const topicHref = (slug: string) => (isAiSlug(slug) ? `/ai/${slug}` : `/topics/${slug}`);
+
 /** `continue` picks up unseen questions, `focus` starts with the missed ones. */
 export const practiceHref = (slug: string, level: Level, mode?: "continue" | "focus") =>
-  `/topics/${slug}/practice/${level}${mode ? `?${mode}=1` : ""}`;
+  `${topicHref(slug)}/practice/${level}${mode ? `?${mode}=1` : ""}`;
 
 /** The previous result on exactly these questions, or null if any was never tried before. */
 export function previousResult(ids: string[], attempts: Attempt[], before: number) {

@@ -1,14 +1,16 @@
 import { readyTopics } from "@content/index";
 import { rich } from "./rich";
 import type { CatalogueTopic } from "./stats";
-import type { Level } from "./types";
+import type { Level, Topic } from "./types";
 
 /** Server only: imports every topic and KaTeX. */
-export const catalogue: CatalogueTopic[] = readyTopics.map(({ slug, title, topic }) => ({
-  slug,
+export const outline = (title: string, topic: Topic): CatalogueTopic => ({
+  slug: topic.slug,
   title,
   questions: topic.questions.map(({ id, level }) => ({ id, level })),
-}));
+});
+
+export const catalogue: CatalogueTopic[] = readyTopics.map(({ title, topic }) => outline(title, topic));
 
 /** A question with its text already turned into HTML. */
 export type PracticeQuestion = {
@@ -25,11 +27,15 @@ export type PracticeQuestion = {
   lesson: string;
 };
 
-export function practiceQuestions(slug: string): PracticeQuestion[] {
+export const practiceQuestions = (slug: string) => {
   const entry = readyTopics.find((t) => t.slug === slug);
-  return (entry?.topic.questions ?? []).map((q) => ({
+  return entry ? renderQuestions(entry.topic) : [];
+};
+
+export function renderQuestions(topic: Topic): PracticeQuestion[] {
+  return topic.questions.map((q) => ({
     id: q.id,
-    topic: slug,
+    topic: topic.slug,
     level: q.level,
     text: rich(q.text),
     options: q.options.map(rich),

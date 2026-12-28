@@ -1,4 +1,4 @@
-import { Fraction } from "./fraction";
+import { Fraction } from "../../src/lib/exact/fraction";
 
 /**
  * Independent checks. Each one starts from the facts in the question and does

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { anchor } from "@/lib/anchor";
 import type { PracticeQuestion } from "@/lib/catalogue";
+import { topicHref } from "@/lib/stats";
 import { Html } from "./ui";
 
 /** Why it went wrong, the steps and the fastest method. Shared by practice and the score card. */
@@ -39,7 +40,7 @@ export function Solution({
       </div>
       {!correct && (
         <p className="mt-4">
-          <Link href={`/topics/${q.topic}#${anchor(q.lesson)}`} className="link inline-flex min-h-11 items-center">
+          <Link href={`${topicHref(q.topic)}#${anchor(q.lesson)}`} className="link inline-flex min-h-11 items-center">
             Read the lesson: {q.lesson}
           </Link>
         </p>

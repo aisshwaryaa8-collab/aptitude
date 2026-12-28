@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
+import { isAiSlug } from "@/lib/ai/names";
 import type { PracticeQuestion } from "@/lib/catalogue";
 import { newSet, nextOpen } from "@/lib/open-set";
 import { getProgress, recordAttempt, saveSet, type OpenSet, type Result } from "@/lib/progress";
@@ -234,6 +235,7 @@ export function PracticeSet({
             })}
           </div>
         </fieldset>
+        {isAiSlug(q.topic) && <p className="mt-5 text-[0.9375rem] text-muted">AI-generated, two checks agree</p>}
       </Card>
 
       {checked && (

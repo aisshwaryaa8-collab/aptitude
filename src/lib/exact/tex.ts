@@ -40,7 +40,7 @@ export function evaluate(tex: string): Fraction | null {
     }
     if (eat("^")) {
       const m = /^(\d)|^\{(\d+)\}/.exec(src.slice(i));
-      if (!m) throw new NotNumeric();
+      if (!m || Number(m[1] ?? m[2]) > 64) throw new NotNumeric(); // Keeps the numbers small enough to work with.
       i += m[0].length;
       const base = v;
       v = Fraction.of(1);

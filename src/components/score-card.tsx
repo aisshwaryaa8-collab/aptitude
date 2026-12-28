@@ -1,7 +1,7 @@
 import { Check, ChevronDown, RotateCcw, X } from "lucide-react";
 import type { PracticeQuestion } from "@/lib/catalogue";
 import type { OpenSet, Result, SetAnswer } from "@/lib/progress";
-import { duration, percent, previousResult, summarise, TARGET_MS, WEAK } from "@/lib/stats";
+import { duration, percent, previousResult, summarise, TARGET_MS, topicHref, WEAK } from "@/lib/stats";
 import { useProgress } from "@/lib/use-progress";
 import { Solution } from "./solution";
 import { Button, ButtonLink, Card, Html } from "./ui";
@@ -36,7 +36,7 @@ export function ScoreCard({
     ? null
     : previousResult(rows.map((a) => a.question.id), progress?.attempts ?? [], set.startedAt);
   const topics = new Set(rows.map((a) => a.question.topic));
-  const lesson = s && s.accuracy < WEAK.accuracy && topics.size === 1 ? `/topics/${[...topics][0]}` : null;
+  const lesson = s && s.accuracy < WEAK.accuracy && topics.size === 1 ? topicHref([...topics][0]) : null;
 
   const note = before
     ? `Last time on these questions: ${before.right} of ${rows.length} correct${before.summary ? `, ${duration(before.summary.avgMs)} each` : ""}.`

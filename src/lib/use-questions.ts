@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { isAiSlug } from "./ai/names";
 import type { PracticeQuestion } from "./catalogue";
 
 const cache = new Map<string, Promise<PracticeQuestion[]>>();
@@ -8,7 +9,7 @@ const cache = new Map<string, Promise<PracticeQuestion[]>>();
 function load(slug: string) {
   let p = cache.get(slug);
   if (!p) {
-    p = fetch(`/data/${encodeURIComponent(slug)}`).then((r) => {
+    p = fetch(`/data/${isAiSlug(slug) ? "ai/" : ""}${encodeURIComponent(slug)}`).then((r) => {
       if (!r.ok) throw new Error(`${r.status}`);
       return r.json();
     });

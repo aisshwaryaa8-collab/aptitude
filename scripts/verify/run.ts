@@ -1,9 +1,9 @@
 import { readyTopics } from "../../content/index";
 import { math, rich } from "../../src/lib/rich";
 import type { Topic } from "../../src/lib/types";
-import type { Fraction } from "./fraction";
+import type { Fraction } from "../../src/lib/exact/fraction";
 import { checks as percentages } from "./percentages";
-import { checkEquations, evaluate, parseOption } from "./tex";
+import { checkEquations, evaluate, parseOption } from "../../src/lib/exact/tex";
 
 /** Answers worked out from scratch by code, by topic slug. */
 const registry: Record<string, Record<string, () => Fraction>> = { percentages };
