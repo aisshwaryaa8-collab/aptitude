@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import { BottomNav } from "@/components/bottom-nav";
 import { TopBar } from "@/components/top-bar";
 
 const geist = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-geist" });
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <TopBar />
         <main id="main">{children}</main>
+        <BottomNav />
       </body>
     </html>
   );

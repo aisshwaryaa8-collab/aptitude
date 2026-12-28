@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "verify": "tsx scripts/verify/run.ts",
+    "test": "tsx scripts/test-progress.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint",
-    "prebuild": "npm run verify",
+    "prebuild": "npm run verify && npm test",
     "build": "next build",
     "start": "next start"
   },

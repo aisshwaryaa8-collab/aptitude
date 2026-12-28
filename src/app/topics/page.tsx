@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { sections } from "@content/index";
 import { TopicBrowser } from "@/components/topic-browser";
 import { Card } from "@/components/ui";
+import { catalogue } from "@/lib/catalogue";
 
 export const metadata: Metadata = { title: "Topics" };
 
@@ -14,7 +15,7 @@ export default function TopicsPage() {
       slug: t.slug,
       title: t.title,
       aliases: t.aliases,
-      questions: t.topic?.questions.length ?? 0,
+      ready: catalogue.find((c) => c.slug === t.slug),
     })),
   }));
   return (

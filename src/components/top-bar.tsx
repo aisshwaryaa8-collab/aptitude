@@ -2,12 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { isCurrent, links } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/topics", label: "Topics" },
-];
 
 export function TopBar() {
   const path = usePathname();
@@ -17,9 +14,9 @@ export function TopBar() {
         <Link href="/" className="mr-auto text-lg font-semibold tracking-tight">
           Aptitude
         </Link>
-        <nav aria-label="Main" className="flex items-center">
+        <nav aria-label="Main" className="hidden items-center sm:flex">
           {links.map(({ href, label }) => {
-            const current = href === "/" ? path === "/" : path.startsWith(href);
+            const current = isCurrent(path, href);
             return (
               <Link
                 key={href}

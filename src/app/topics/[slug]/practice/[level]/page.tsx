@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { Suspense } from "react";
 import { findTopic, readyTopics } from "@content/index";
-import { PracticeSet } from "@/components/practice-set";
-import { rich } from "@/lib/rich";
+import { LevelPractice } from "@/components/level-practice";
+import { PracticeFrame, PracticeSkeleton } from "@/components/practice-frame";
+import { practiceQuestions } from "@/lib/catalogue";
 import { LEVELS } from "@/lib/types";
 
 export const dynamicParams = false;
@@ -23,38 +23,19 @@ export default async function PracticePage({ params }: Props) {
   const entry = findTopic(slug);
   const index = LEVELS.findIndex((l) => l.id === level);
   if (!entry || index < 0) notFound();
-
-  // Maths is rendered here so the browser never downloads KaTeX's script.
-  const questions = entry.topic.questions
-    .filter((q) => q.level === level)
-    .map((q) => ({
-      id: q.id,
-      text: rich(q.text),
-      options: q.options.map(rich),
-      answer: q.answer,
-      steps: q.steps.map(rich),
-      fastest: rich(q.fastest),
-      trap: q.trap && rich(q.trap),
-    }));
+  const next = LEVELS[index + 1];
 
   return (
-    <div className="relative px-4 pt-24 sm:px-6 sm:pt-28">
-      <div className="mesh absolute inset-x-0 top-0 h-80" aria-hidden />
-      <div className="relative mx-auto max-w-3xl">
-        <Link
-          href={`/topics/${slug}`}
-          className="-ml-1 inline-flex min-h-11 items-center gap-2 font-medium text-white underline-offset-4 focus-visible:outline-white hover:underline"
-        >
-          <ArrowLeft className="size-5" aria-hidden /> {entry.title}
-        </Link>
-        <PracticeSet
+    <PracticeFrame back={{ href: `/topics/${slug}`, label: entry.title }}>
+      <Suspense fallback={<PracticeSkeleton />}>
+        <LevelPractice
           key={level}
-          questions={questions}
-          slug={slug}
-          level={LEVELS[index]}
-          next={LEVELS[index + 1]}
+          questions={practiceQuestions(slug).filter((q) => q.level === level)}
+          label={LEVELS[index].label}
+          next={next && { href: `/topics/${slug}/practice/${next.id}`, label: `Go to ${next.label}` }}
+          exit={{ href: "/progress", label: "See progress" }}
         />
-      </div>
-    </div>
+      </Suspense>
+    </PracticeFrame>
   );
 }

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, X } from "lucide-react";
 import { findTopic, readyTopics } from "@content/index";
-import { ButtonLink, Card, Rich } from "@/components/ui";
+import { LevelList } from "@/components/level-list";
+import { Rich } from "@/components/rich";
+import { ButtonLink, Card } from "@/components/ui";
+import { catalogue } from "@/lib/catalogue";
 import { math } from "@/lib/rich";
-import { LEVELS } from "@/lib/types";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => readyTopics.map(({ slug }) => ({ slug }));
@@ -151,25 +153,7 @@ export default async function TopicPage({ params }: Props) {
             <p className="mt-3 max-w-[60ch] text-muted">
               Every answer here was worked out a second time by code before it was published.
             </p>
-            <ul className="mt-4 divide-y divide-line">
-              {LEVELS.map((l) => (
-                <li key={l.id} className="flex items-center gap-4 py-4 last:pb-0">
-                  <span className="flex-1">
-                    <span className="block text-lg font-semibold">{l.label}</span>
-                    <span className="block text-[0.9375rem] text-muted">
-                      {topic.questions.filter((q) => q.level === l.id).length} questions
-                    </span>
-                  </span>
-                  <ButtonLink
-                    variant={l.id === "easy" ? "primary" : "secondary"}
-                    href={`/topics/${slug}/practice/${l.id}`}
-                    aria-label={`Start ${l.label} questions`}
-                  >
-                    Start
-                  </ButtonLink>
-                </li>
-              ))}
-            </ul>
+            <LevelList topic={catalogue.find((c) => c.slug === slug)!} />
           </Card>
         </div>
       </div>
