@@ -21,7 +21,7 @@ export default function Home() {
           <form action="/topics" role="search">
             <SearchField />
           </form>
-          <ul className="mt-6 grid gap-x-10 sm:grid-cols-2">
+          <ul className="mt-6 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
             {sections.map((s) => (
               <li key={s.id} className="border-b border-line last:border-0 sm:nth-last-2:border-0">
                 <Link href={`/topics#${s.id}`} className="group flex min-h-18 items-center gap-4 py-3">

@@ -74,7 +74,8 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 6rem;
+    /* Room for the bars, so a focused link never hides behind one. */
+    scroll-padding-block: 6rem calc(6rem + env(safe-area-inset-bottom));
     scrollbar-color: var(--control-line) transparent;
   }
   body {
@@ -87,6 +88,7 @@
     line-height: 1.15;
     letter-spacing: -0.022em;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
   p, li { text-wrap: pretty; }
   ::selection { background: var(--accent); color: var(--page); }
@@ -113,6 +115,10 @@
         linear-gradient(165deg, #00543e 0%, #006054 60%, #34a853 90%, #bed48a 100%);
     }
   }
+  /* Someone with saved progress waits for it instead of seeing a first-visit page. Shown anyway if scripts fail. */
+  [data-returning] .until-saved { animation: until-saved 5s step-end; }
+  @keyframes until-saved { from { visibility: hidden; } to { visibility: visible; } }
+
   .on-mesh :focus-visible { outline-color: #fff; }
 
   /* Only the top bar, timer and score card may use this. */

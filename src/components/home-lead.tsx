@@ -35,8 +35,7 @@ export function HomeLead({ topics: builtIn }: { topics: CatalogueTopic[] }) {
       };
 
   return (
-    // Hidden, not removed, until saved progress is read: the page never jumps or shows the wrong topic.
-    <div className={progress ? "" : "invisible"}>
+    <div className={progress ? "" : "until-saved"}>
       <h1 className="text-4xl font-semibold sm:text-5xl">{view.title}</h1>
       <p className="mt-4 min-h-14 max-w-[29rem] text-lg leading-relaxed tabular-nums">{view.text}</p>
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -56,7 +55,7 @@ export function HomeLead({ topics: builtIn }: { topics: CatalogueTopic[] }) {
   );
 }
 
-/** Weak areas and retry list, once there is something to show. The rest of the page waits so it never jumps. */
+/** Weak areas and retry list, once there is something to show. For someone returning, the rest waits so it never jumps. */
 export function HomeBody({ topics: builtIn, children }: { topics: CatalogueTopic[]; children: React.ReactNode }) {
   const topics = useCatalogue(builtIn);
   const progress = useProgress();
@@ -66,9 +65,9 @@ export function HomeBody({ topics: builtIn, children }: { topics: CatalogueTopic
   const oldest = retry[0] && topics.find((t) => t.slug === retry[0].topic)?.title;
 
   return (
-    <div className={`mx-auto -mt-14 grid max-w-6xl gap-6 ${progress ? "" : "invisible"}`}>
+    <div className={`mx-auto -mt-14 grid max-w-6xl grid-cols-1 gap-6 ${progress ? "" : "until-saved"}`}>
     {attempts.length > 0 && (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <Card aria-labelledby="home-weak">
         <h2 id="home-weak" className="text-xl font-semibold">Weak areas</h2>
         {weak.length ? (
@@ -82,8 +81,8 @@ export function HomeBody({ topics: builtIn, children }: { topics: CatalogueTopic
       <Card aria-labelledby="home-retry">
         <h2 id="home-retry" className="text-xl font-semibold">Retry list</h2>
         {retry.length ? (
-            <div className="mt-2 flex items-center gap-4 py-3.5 pb-0">
-              <span className="min-w-0 flex-1">
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-3 py-3.5 pb-0">
+              <span className="min-w-0 grow basis-28">
                 <span className="block font-semibold tabular-nums">
                   {retry.length} {retry.length === 1 ? "question" : "questions"}
                 </span>

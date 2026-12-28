@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 
 const pill =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-medium transition-[background-color,opacity] duration-200";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-[min(1.5rem,6vw)] text-base font-medium transition-[background-color,opacity] duration-200";
 
 export const buttonStyles = {
   primary: `${pill} bg-action text-on-action hover:opacity-85 disabled:cursor-not-allowed disabled:bg-sunken disabled:text-muted disabled:opacity-100`,

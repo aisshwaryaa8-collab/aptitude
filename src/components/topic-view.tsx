@@ -1,6 +1,7 @@
 import { Check, X } from "lucide-react";
 import { LevelList } from "@/components/level-list";
 import { Rich } from "@/components/rich";
+import { ScrollBox } from "@/components/scroll-box";
 import { SectionNav } from "@/components/section-nav";
 import { TopicStart } from "@/components/topic-start";
 import { Card } from "@/components/ui";
@@ -55,10 +56,10 @@ export function TopicView({
       </div>
 
       <div className="px-4 pb-20 sm:px-6">
-      <div className="mx-auto -mt-14 grid max-w-6xl gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
+      <div className="mx-auto -mt-14 grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <SectionNav parts={shown} />
 
-        <div className="grid min-w-0 gap-6 max-lg:[&_[id]]:scroll-mt-14">
+        <div className="grid min-w-0 grid-cols-1 gap-6 max-lg:[&_[id]]:scroll-mt-14">
           <Card id="concept" aria-labelledby="concept-title">
             <h2 id="concept-title" className="text-3xl font-semibold">Concept</h2>
             <div className="mt-6 grid max-w-[68ch] gap-8">
@@ -97,7 +98,7 @@ export function TopicView({
                     <span className="block text-[0.9375rem] text-muted">{f.note}</span>
                   </dt>
                   {f.tex ? (
-                    <dd tabIndex={0} className="overflow-x-auto overflow-y-hidden" dangerouslySetInnerHTML={{ __html: math(f.tex, true) }} />
+                    <dd className="min-w-0"><ScrollBox html={math(f.tex, true)} label={`${f.name}, formula`} /></dd>
                   ) : (
                     <dd><Rich as="span" text={f.rule!} /></dd>
                   )}

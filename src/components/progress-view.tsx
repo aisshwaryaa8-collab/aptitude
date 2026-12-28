@@ -39,7 +39,7 @@ export function ProgressView({ topics: builtIn }: { topics: CatalogueTopic[] }) 
   const retry = retryList(topics, attempts);
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       {!saved && (
         <p role="status" className="rounded-inner bg-wrong-soft px-5 py-4 text-ink">
           This browser isn’t letting the site save. Export your progress before you close the page.
@@ -81,7 +81,7 @@ export function ProgressView({ topics: builtIn }: { topics: CatalogueTopic[] }) 
                   className="grid gap-x-4 gap-y-1 py-4 sm:grid-cols-[minmax(0,1fr)_7rem_8rem_11rem] sm:items-center"
                 >
                   <span className="mb-1 sm:mb-0">
-                    <Link href={topicHref(s.topic.slug)} className="text-lg font-semibold underline-offset-4 hover:underline">
+                    <Link href={topicHref(s.topic.slug)} className="inline-flex min-h-11 items-center text-lg font-semibold underline-offset-4 hover:underline">
                       {s.topic.title}
                     </Link>
                     <span className="block text-[0.9375rem] text-muted tabular-nums">
@@ -102,7 +102,7 @@ export function ProgressView({ topics: builtIn }: { topics: CatalogueTopic[] }) 
         )}
       </Card>
 
-      <div className="grid items-start gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
         <Card aria-labelledby="weak">
           <h2 id="weak" className="text-2xl font-semibold">Weak areas</h2>
           {weak.length ? (
@@ -133,9 +133,10 @@ export function WeakList({ weak, attempts }: { weak: TopicStats[]; attempts: Att
     <ul className="mt-2 divide-y divide-line">
       {weak.map((s) => {
         const level = weakestLevel(s.topic.slug, attempts);
+        const name = LEVELS.find((l) => l.id === level)!.label;
         return (
-        <li key={s.topic.slug} className="flex items-center gap-4 py-3.5 last:pb-0">
-          <span className="min-w-0 flex-1">
+        <li key={s.topic.slug} className="flex flex-wrap items-center gap-x-4 gap-y-3 py-3.5 last:pb-0">
+          <span className="min-w-0 grow basis-28">
             <span className="block font-semibold">{s.topic.title}</span>
             <span className="block text-[0.9375rem] text-muted tabular-nums">
               {weakReason(s)}: {percent(s.accuracy)}, {duration(s.avgMs)} each
@@ -144,10 +145,10 @@ export function WeakList({ weak, attempts }: { weak: TopicStats[]; attempts: Att
           <ButtonLink
             variant="secondary"
             href={practiceHref(s.topic.slug, level, "focus")}
-            aria-label={`Practise ${s.topic.title}, ${level}`}
+            aria-label={`Practise ${name}: ${s.topic.title}`}
             className="shrink-0"
           >
-            Practise {LEVELS.find((l) => l.id === level)!.label}
+            Practise {name}
           </ButtonLink>
         </li>
         );
@@ -163,7 +164,7 @@ function RetryCard({ retry, topics }: { retry: Attempt[]; topics: CatalogueTopic
   const title = (slug: string) => topics.find((t) => t.slug === slug)?.title;
   return (
     <Card id="retry" aria-labelledby="retry-title" className="lg:row-span-2">
-      <div className="flex min-h-12 items-center justify-between gap-4">
+      <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <h2 id="retry-title" className="text-2xl font-semibold tabular-nums">
           Retry list{retry.length > 0 && ` (${retry.length})`}
         </h2>

@@ -17,8 +17,9 @@ export const viewport: Viewport = {
   themeColor: "#00543e",
 };
 
-// Runs before first paint so the page never flashes the wrong theme.
-const themeScript = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}
+// Runs before first paint so the page never flashes the wrong theme, or a first-visit page to someone returning.
+const themeScript = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme");
+if((localStorage.getItem("aptitude.progress")||"").includes('"q":'))d.dataset.returning=""}catch(e){}
 if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh">
         <a
           href="#main"
-          className="sr-only z-50 rounded-full bg-action px-5 py-3 text-on-action focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-50 rounded-full bg-action px-5 py-3 text-on-action focus:not-sr-only focus:fixed focus:px-5 focus:py-3 focus:left-4 focus:top-4"
         >
           Skip to content
         </a>

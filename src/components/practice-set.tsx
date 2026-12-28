@@ -165,11 +165,11 @@ export function PracticeSet({
         else check();
       }}
     >
-      <div className="mt-1 flex min-h-12 items-center justify-between gap-3">
+      <div className="mt-1 flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <h1
           ref={heading}
           tabIndex={-1}
-          className="text-xl font-semibold tabular-nums text-white outline-none sm:text-2xl"
+          className="min-w-0 grow basis-28 text-xl font-semibold tabular-nums text-white outline-none sm:text-2xl"
         >
           {set.label}, <span className="max-[28rem]:sr-only">question </span>
           {index + 1} of {set.questions.length}

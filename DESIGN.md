@@ -70,6 +70,11 @@ typography:
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.6
+  label:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 500
+    lineHeight: 1.6
   code:
     fontFamily: "ui-monospace, Cascadia Mono, Consolas, monospace"
     fontSize: "0.9375rem"
@@ -187,7 +192,8 @@ Deep green against near-neutral greys that lean slightly green. Black and white 
 - **Title** (600, 1.25rem): ideas and shortcuts within a part.
 - **Question** (500, 1.375rem, 1.25rem on phones): the question being answered.
 - **Body** (400, 1rem): up to 68 characters a line.
-- **Detail** (400, 0.9375rem): notes, counts and captions. Only three things on phones are smaller, at 0.8125rem: the tab labels, code, and tables on screens under 23rem wide.
+- **Detail** (400, 0.9375rem): notes, counts and captions.
+- **Label** (500, 0.8125rem): phones only, for the tab labels, code, and tables on screens under 23rem wide.
 
 ### Named Rules
 **The Steady Digits Rule.** Timers, scores, counts and tables use tabular figures, so numbers never jump.
@@ -202,7 +208,7 @@ Deep green against near-neutral greys that lean slightly green. Black and white 
 - On phones, the links move to a solid bottom bar. During practice, Skip and Check take its place under the thumb.
 
 ### Named Rules
-**The No Sideways Rule.** The page never scrolls sideways, down to 320 pixels. A wide formula, table or code block scrolls inside its own box and can be reached by keyboard.
+**The No Sideways Rule.** The page never scrolls sideways, down to 320 pixels. A wide formula, table or code block scrolls inside its own box and can be reached by keyboard. When text is enlarged, a button or count on the right drops below its row.
 
 ## Elevation & Depth
 

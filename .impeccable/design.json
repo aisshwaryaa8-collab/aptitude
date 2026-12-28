@@ -543,6 +543,10 @@
       "code": {
         "displayName": "Code",
         "purpose": "Pseudocode."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Phones only: tab labels, code and narrow tables."
       }
     },
     "shadows": [
@@ -577,7 +581,7 @@
       "refersTo": "button-primary",
       "description": "The main action. One per view.",
       "html": "<button class=\"ds-primary\">Check answer</button>",
-      "css": ".ds-primary{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.5rem;border-radius:9999px;font:500 1rem var(--font-geist),sans-serif;cursor:pointer;transition:background-color .2s,opacity .2s;border:0;background:var(--action);color:var(--on-action)}.ds-primary:hover{opacity:.85}.ds-primary:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}"
+      "css": ".ds-primary{display:inline-flex;align-items:center;min-height:3rem;padding:0 min(1.5rem,6vw);border-radius:9999px;font:500 1rem var(--font-geist),sans-serif;cursor:pointer;transition:background-color .2s,opacity .2s;border:0;background:var(--action);color:var(--on-action)}.ds-primary:hover{opacity:.85}.ds-primary:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}"
     },
     {
       "name": "Secondary button",
@@ -585,7 +589,7 @@
       "refersTo": "button-secondary",
       "description": "Any other action.",
       "html": "<button class=\"ds-secondary\">Start again</button>",
-      "css": ".ds-secondary{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.5rem;border-radius:9999px;font:500 1rem var(--font-geist),sans-serif;cursor:pointer;transition:background-color .2s,opacity .2s;border:1px solid var(--control-line);background:var(--surface);color:var(--ink)}.ds-secondary:hover{background:var(--sunken)}.ds-secondary:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}"
+      "css": ".ds-secondary{display:inline-flex;align-items:center;min-height:3rem;padding:0 min(1.5rem,6vw);border-radius:9999px;font:500 1rem var(--font-geist),sans-serif;cursor:pointer;transition:background-color .2s,opacity .2s;border:1px solid var(--control-line);background:var(--surface);color:var(--ink)}.ds-secondary:hover{background:var(--sunken)}.ds-secondary:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}"
     },
     {
       "name": "Button on the gradient",
@@ -593,7 +597,7 @@
       "refersTo": "button-on-mesh",
       "description": "White in both themes.",
       "html": "<button class=\"ds-mesh\">Practise</button>",
-      "css": ".ds-mesh{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.5rem;border-radius:9999px;font:500 1rem var(--font-geist),sans-serif;cursor:pointer;transition:background-color .2s,opacity .2s;border:0;background:#fff;color:#0b0f0d}.ds-mesh:hover{background:rgb(255 255 255/.85)}.ds-mesh:focus-visible{outline:2.5px solid #fff;outline-offset:3px}"
+      "css": ".ds-mesh{display:inline-flex;align-items:center;min-height:3rem;padding:0 min(1.5rem,6vw);border-radius:9999px;font:500 1rem var(--font-geist),sans-serif;cursor:pointer;transition:background-color .2s,opacity .2s;border:0;background:#fff;color:#0b0f0d}.ds-mesh:hover{background:rgb(255 255 255/.85)}.ds-mesh:focus-visible{outline:2.5px solid #fff;outline-offset:3px}"
     },
     {
       "name": "Card",
@@ -648,7 +652,7 @@
       },
       {
         "name": "The No Sideways Rule",
-        "body": "The page never scrolls sideways, down to 320 pixels. A wide formula, table or code block scrolls inside its own box and can be reached by keyboard.",
+        "body": "The page never scrolls sideways, down to 320 pixels. A wide formula, table or code block scrolls inside its own box and can be reached by keyboard. When text is enlarged, a button or count on the right drops below its row.",
         "section": "layout"
       },
       {
@@ -676,6 +680,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "12e51631fe7923600f14b7ecbbf43eb268ae83bd07e1ba6c23c74359d2f3babe"
+    "digest": "1e3b13c81cafd5550328ccee2b8d5ae94a1d1e2c9d5495159d865505723b431b"
   }
 }

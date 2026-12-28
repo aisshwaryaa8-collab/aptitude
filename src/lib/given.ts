@@ -12,6 +12,6 @@ export function givenHtml({ passage, lines, table, code }: Given): string {
           .map(([first, ...rest]) => `<tr><th scope="row">${rich(first)}</th>${cells("td", rest)}</tr>`)
           .join("")}</tbody></table></div>`
       : "",
-    code ? `<pre tabindex="0"><code>${escape(code)}</code></pre>` : "",
+    code ? `<pre tabindex="0" role="group" aria-label="Code"><code>${escape(code)}</code></pre>` : "",
   ].join("");
 }

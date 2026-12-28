@@ -16,7 +16,7 @@ export function TopicStart({ topic }: { topic: CatalogueTopic }) {
   return (
     <ButtonLink
       variant="onMesh"
-      className={`mt-7 tabular-nums ${progress ? "" : "invisible"}`}
+      className={`mt-7 tabular-nums ${progress ? "" : "until-saved"}`}
       href={next ? practiceHref(topic.slug, next.level, "continue") : practiceHref(topic.slug, topic.questions[0].level)}
     >
       {!next ? "Practise again" : started ? `Continue, ${level} ${next.position} of ${next.total}` : "Practise"}

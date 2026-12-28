@@ -1,9 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
 import type { Attempt } from "@/lib/progress";
 import { normalise, search } from "@/lib/search";
 import { percent, topicStats, type CatalogueTopic } from "@/lib/stats";
@@ -11,6 +9,7 @@ import { topicSlug } from "@/lib/ai/names";
 import { useProgress } from "@/lib/use-progress";
 import { MakeTopic } from "./make-topic";
 import { SearchField } from "./search-field";
+import { TopicLink } from "./topic-link";
 import { Button } from "./ui";
 
 type BrowserTopic = {
@@ -88,17 +87,10 @@ export function TopicBrowser({ topics }: { topics: BrowserTopic[] }) {
       {bySection(shown).map((s) => (
         <section key={s.id} id={s.id} className="mt-10" aria-labelledby={`${s.id}-title`}>
           <h2 id={`${s.id}-title`} className="text-2xl font-semibold">{s.title}</h2>
-          <ul className="mt-2 grid gap-x-10 sm:grid-cols-2">
+          <ul className="mt-2 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
             {s.topics.map((t) => (
               <li key={t.slug} className="border-b border-line">
-                <Link href={`/topics/${t.slug}`} className="group flex min-h-16 items-center gap-3 py-2">
-                  <span className="flex-1 text-lg font-semibold">{t.title}</span>
-                  <span className="text-[0.9375rem] text-muted tabular-nums">{describe(t.outline, attempts)}</span>
-                  <ArrowRight
-                    className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden
-                  />
-                </Link>
+                <TopicLink href={`/topics/${t.slug}`} title={t.title} note={describe(t.outline, attempts)} />
               </li>
             ))}
           </ul>
@@ -109,13 +101,10 @@ export function TopicBrowser({ topics }: { topics: BrowserTopic[] }) {
         <section className="mt-12" aria-labelledby="ai-title">
           <h2 id="ai-title" className="text-2xl font-semibold">AI-generated</h2>
           <p className="mt-2 max-w-[60ch] text-muted">Made on request. Two AI models had to agree on every answer.</p>
-          <ul className="mt-2 grid gap-x-10 sm:grid-cols-2">
+          <ul className="mt-2 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
             {mine.map((t) => (
               <li key={t.slug} className="border-b border-line">
-                <Link href={`/ai/${t.slug}`} className="group flex min-h-16 items-center gap-3 py-2">
-                  <span className="flex-1 text-lg font-semibold">{t.title}</span>
-                  <ArrowRight className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
-                </Link>
+                <TopicLink href={`/ai/${t.slug}`} title={t.title} />
               </li>
             ))}
           </ul>
