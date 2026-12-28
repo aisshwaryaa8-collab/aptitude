@@ -1,0 +1,136 @@
+import type { Topic } from "@/lib/types";
+import { q } from "../q";
+
+const r = String.raw;
+
+export const profitLossDiscount: Topic = {
+  slug: "profit-loss-discount",
+  summary: "Cost, selling price and discount. Almost every question is a chain of percentage multipliers.",
+  concept: [
+    {
+      title: "Profit is measured on cost",
+      body: [
+        r`**Cost price** (CP) is what the seller paid. **Selling price** (SP) is what the buyer paid. Profit is $SP - CP$, and profit per cent always uses the cost as its base unless the question says otherwise.`,
+        r`A gain of $20\%$ means $SP = 1.2 \times CP$. A loss of $20\%$ means $SP = 0.8 \times CP$.`,
+      ],
+    },
+    {
+      title: "Discount is measured on marked price",
+      body: [
+        r`The **marked price** (MP) is the price on the tag. A discount of $10\%$ means $SP = 0.9 \times MP$. So one sale has two bases: the discount works on MP and the profit works on CP.`,
+      ],
+    },
+    {
+      title: "Dishonest weights",
+      body: [
+        r`A trader who sells at cost price but gives less weight gains on what is held back. If 900 g is sold as 1 kg, the cost is for $900$ g and the income is for $1000$ g, so the gain is $\frac{100}{900}$ of the cost.`,
+      ],
+    },
+  ],
+  examples: [
+    {
+      question: "An article costs ₹500. It is marked 40% above cost and sold at a 10% discount. What is the profit per cent?",
+      steps: [
+        r`Marked price: $500 \times 1.4 = 700$.`,
+        r`Selling price: $700 \times 0.9 = 630$.`,
+        r`Profit is $630 - 500 = 130$, and $\frac{130}{500} \times 100\% = 26\%$.`,
+      ],
+      answer: "26%",
+    },
+  ],
+  formulas: [
+    { name: "Profit per cent", tex: r`\frac{SP - CP}{CP} \times 100\%`, note: "A negative result is a loss." },
+    { name: "Cost from selling price", tex: r`CP = \frac{100 \times SP}{100 + \text{gain}\%}`, note: "Use a minus sign for a loss." },
+    { name: "Mark-up and discount together", tex: r`SP = CP \times \frac{100 + m}{100} \times \frac{100 - d}{100}`, note: "m is the mark-up on cost, d the discount on marked price." },
+    { name: "Two discounts in a row", tex: r`\left(a + b - \frac{ab}{100}\right)\%`, note: "The single discount equal to a% and then b%." },
+    { name: "Gain from false weight", tex: r`\frac{\text{true} - \text{given}}{\text{given}} \times 100\%`, note: "Divide by the weight actually given." },
+  ],
+  shortcuts: [
+    {
+      name: "One multiplier chain",
+      how: r`Turn every percentage into a multiplier and multiply once. The result shows the gain directly.`,
+      example: r`Mark up $25\%$, discount $8\%$: $1.25 \times 0.92 = 1.15$, a gain of 15%.`,
+      limits: "Always works when all the prices belong to the same article.",
+    },
+    {
+      name: "Same selling price, same per cent",
+      how: r`Two articles sold at the **same** price, one at a gain of $x\%$ and one at a loss of $x\%$, always give a loss of $\frac{x^2}{100}\%$.`,
+      example: r`For $20\%$: $\frac{20 \times 20}{100} = 4$, a 4% loss.`,
+      limits: "Only when the selling prices are equal. With equal cost prices the result is no gain and no loss.",
+    },
+    {
+      name: "Equal cost and sale values",
+      how: r`If the cost of $a$ articles equals the selling price of $b$ articles, the gain is $\frac{a - b}{b}$ of the cost.`,
+      example: r`Cost of 12 equals sale of 10: $\frac{12 - 10}{10} \times 100\% = 20\%$ gain.`,
+      limits: "Works for any numbers. If b is larger than a, the answer is a loss.",
+    },
+  ],
+  traps: [
+    { mistake: "Taking profit per cent on the selling price.", fix: r`Bought at $80$ and sold at $100$ is a gain of $\frac{20}{80} \times 100\% = 25\%$, not 20%.` },
+    { mistake: "Subtracting the discount from the mark-up.", fix: r`Up $30\%$ then down $10\%$ is $1.3 \times 0.9 = 1.17$. The gain is 17%, not 20%.` },
+    { mistake: "Adding two discounts.", fix: r`$20\%$ and then $10\%$ leaves $0.8 \times 0.9 = 0.72$, so the total discount is 28%, not 30%.` },
+  ],
+  questions: [
+    q("pl-e1", "A trader buys a fan for ₹1,200 and sells it for ₹1,500. What is the profit per cent?", ["20%", "25%", "30%", "15%"], 1,
+      [r`Profit: $1500 - 1200 = 300$.`, r`On the cost: $\frac{300}{1200} \times 100\% = 25\%$.`],
+      r`$300$ is a quarter of $1200$, so the profit is 25%.`, "Profit is measured on cost",
+      { trap: [0, "20% divides the profit by the selling price of 1,500."] }),
+    q("pl-e2", "An article bought for ₹650 is sold at a loss of 8%. What is the selling price?", ["₹642", "₹702", "₹598", "₹588"], 2,
+      [r`A loss of $8\%$ leaves $92\%$ of the cost.`, r`$650 \times 0.92 = 598$, so it sells for ₹598.`],
+      r`$8\%$ of $650$ is $52$, and $650 - 52 = 598$.`, "Profit is measured on cost",
+      { trap: [1, "₹702 adds 8% instead of taking it away."] }),
+    q("pl-e3", "A jacket marked at ₹2,400 is sold at a 15% discount. How much does the buyer pay?", ["₹2,040", "₹2,060", "₹2,100", "₹2,385"], 0,
+      [r`The buyer pays $85\%$ of the marked price.`, r`$2400 \times 0.85 = 2040$, so ₹2,040.`],
+      r`$10\%$ is $240$ and $5\%$ is $120$. Then $2400 - 360 = 2040$.`, "Discount is measured on marked price",
+      { trap: [3, "₹2,385 takes off 15 rupees, not 15 per cent."] }),
+    q("pl-e4", "By selling a table for ₹1,380, a dealer gains 15%. What did the table cost?", ["₹1,173", "₹1,265", "₹1,200", "₹1,150"], 2,
+      [r`$1380$ is $115\%$ of the cost.`, r`Cost: $1380 \div 1.15 = 1200$, or ₹1,200.`],
+      r`$115\%$ is $1380$, so $1\%$ is $1380 \div 115 = 12$ and $100\%$ is $1200$.`, "Cost from selling price",
+      { trap: [0, "₹1,173 takes 15% off the selling price. The 15% was on the cost."] }),
+    q("pl-e5", "What single discount is equal to discounts of 20% and 10% one after the other?", ["30%", "15%", "25%", "28%"], 3,
+      [r`After $20\%$ off, $0.8$ of the price is left. After another $10\%$ off, $0.8 \times 0.9 = 0.72$ is left.`, r`The total discount is $100\% - 72\% = 28\%$.`],
+      r`$20 + 10 - \frac{20 \times 10}{100} = 28$, so 28%.`, "Two discounts in a row",
+      { trap: [0, "30% adds the discounts, but the second one acts on a smaller price."] }),
+
+    q("pl-m1", "A shopkeeper marks goods 30% above cost and allows a 10% discount. What is the profit per cent?", ["20%", "17%", "13%", "27%"], 1,
+      [r`Let the cost be $100$. Marked price is $130$.`, r`Selling price: $130 \times 0.9 = 117$.`, r`On a cost of $100$ the profit is $117 - 100 = 17$, so 17%.`],
+      r`$1.3 \times 0.9 = 1.17$, a gain of 17%.`, "One multiplier chain",
+      { trap: [0, "20% just subtracts 10 from 30."] }),
+    q("pl-m2", "The cost price of 15 pens equals the selling price of 12 pens. What is the gain per cent?", ["20%", "25%", "15%", "30%"], 1,
+      [r`Let each pen cost $1$. Then 12 pens sell for $15$.`, r`12 pens cost $12$, so the gain is $15 - 12 = 3$.`, r`$\frac{3}{12} \times 100\% = 25\%$.`],
+      r`$\frac{15 - 12}{12} = \frac{1}{4}$, which is 25%.`, "Equal cost and sale values",
+      { trap: [0, "20% divides by 15. The base is the cost of the 12 pens sold."] }),
+    q("pl-m3", "Two watches are sold for ₹990 each. One gives a 10% gain and the other a 10% loss. What is the overall result?", ["1% loss", "1% gain", "No gain or loss", "2% loss"], 0,
+      [r`First cost: $990 \div 1.1 = 900$. Second cost: $990 \div 0.9 = 1100$.`, r`Total cost is $900 + 1100 = 2000$ and total sale is $990 \times 2 = 1980$.`, r`The loss is $20$ on $2000$, and $\frac{20}{2000} \times 100\% = 1\%$. That is a 1% loss.`],
+      r`$\frac{10 \times 10}{100} = 1$, always a loss: 1% loss.`, "Same selling price, same per cent",
+      { trap: [2, "No gain or loss would need equal cost prices. Here the selling prices are equal."] }),
+    q("pl-m4", "A dealer sells rice at cost price but uses a weight of 800 g for 1 kg. What is his gain per cent?", ["20%", "16%", "22.5%", "25%"], 3,
+      [r`He pays for $800$ g and is paid for $1000$ g.`, r`Gain: $\frac{1000 - 800}{800} \times 100\% = 25\%$.`],
+      r`Held back $200$ on $800$ given: a quarter, which is 25%.`, "Gain from false weight",
+      { trap: [0, "20% divides by 1,000 g, but his cost is only for the 800 g given."] }),
+    q("pl-m5", "Selling a chair for ₹720 gives a 10% loss. At what price should it be sold for a 10% gain?", ["₹792", "₹864", "₹880", "₹800"], 2,
+      [r`Cost: $720 \div 0.9 = 800$.`, r`For a $10\%$ gain: $800 \times 1.1 = 880$, or ₹880.`],
+      r`$90\%$ is $720$, so $10\%$ is $80$, and $110\%$ is $80 \times 11 = 880$.`, "Cost from selling price",
+      { trap: [1, "₹864 adds 20% to the selling price instead of working from the cost."] }),
+
+    q("pl-h1", "A trader wants a 20% profit after giving a 25% discount. By what per cent above cost must the goods be marked?", ["45%", "60%", "50%", "55%"], 1,
+      [r`Let the cost be $100$. The selling price must be $120$.`, r`That is $75\%$ of the marked price: $120 \div 0.75 = 160$.`, r`The mark-up is $160 - 100 = 60$ on a cost of $100$, so 60%.`],
+      r`$1.2 \div 0.75 = 1.6$, a mark-up of 60%.`, "Mark-up and discount together",
+      { trap: [0, "45% adds 20 and 25, though the two have different bases."] }),
+    q("pl-h2", "A man sells an article at a 5% profit. Had he bought it for 5% less and sold it for ₹2 less, he would have gained 10%. What did it cost?", ["₹300", "₹350", "₹420", "₹400"], 3,
+      [r`Let the cost be $C$. The actual selling price is $1.05C$.`, r`In the other case the cost is $0.95C$ and the sale is $0.95C \times 1.1 = 1.045C$.`, r`The two sales differ by 2 rupees: $0.005C = 2$, so $C = 2 \div 0.005 = 400$. It cost ₹400.`],
+      r`$105\%$ minus $104.5\%$ is $0.5\%$, worth 2 rupees. So $100\%$ is $2 \times 200 = 400$.`, "Mark-up and discount together"),
+    q("pl-h3", "A shopkeeper buys two bicycles for ₹9,000 in total. He sells one at a 20% loss and the other at a 25% gain and finds he has neither gained nor lost. What did the bicycle sold at a loss cost?", ["₹4,000", "₹5,000", "₹4,500", "₹5,400"], 1,
+      [r`The loss on one equals the gain on the other: $20\%$ of $x$ equals $25\%$ of $y$.`, r`So $x : y = 25 : 20 = 5 : 4$.`, r`The one sold at a loss cost $9000 \times \frac{5}{9} = 5000$, or ₹5,000.`],
+      r`Costs are in the inverse ratio of the percentages, $5 : 4$. Then $9000 \times \frac{5}{9} = 5000$.`, "Profit is measured on cost",
+      { trap: [0, "₹4,000 is the cost of the other bicycle, the one sold at a gain."] }),
+    q("pl-h4", "A trader marks up his goods by 20%, gives a 10% discount and also gives only 900 g for every kilogram. What is his actual profit per cent?", ["8%", "18%", "20%", "28%"], 2,
+      [r`Let 1 kg cost $100$. For one billed kilogram he receives $100 \times 1.2 \times 0.9 = 108$.`, r`The $900$ g he gives costs him $90$.`, r`Profit: $\frac{108 - 90}{90} \times 100\% = 20\%$.`],
+      r`$\frac{1.2 \times 0.9}{0.9} = 1.2$, a gain of 20%.`, "Dishonest weights",
+      { trap: [0, "8% is the profit without the false weight."] }),
+    q("pl-h5", "A sells an article to B at a 20% profit. B sells it to C at a 25% profit. C pays ₹2,250. What did A pay?", ["₹1,500", "₹1,550", "₹1,600", "₹1,800"], 0,
+      [r`The two gains multiply: $1.2 \times 1.25 = 1.5$.`, r`So C pays $1.5$ times what A paid.`, r`$2250 \div 1.5 = 1500$, so A paid ₹1,500.`],
+      r`$\frac{6}{5} \times \frac{5}{4} = \frac{3}{2}$, and $2250 \times \frac{2}{3} = 1500$.`, "One multiplier chain",
+      { trap: [3, "₹1,800 is what B paid, one step too late."] }),
+  ],
+};

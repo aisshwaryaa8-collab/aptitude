@@ -1,0 +1,302 @@
+{
+  "er-e1": {
+    "fingerprint": "1325a98bff26d0a6",
+    "answer": 1,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-e2": {
+    "fingerprint": "847a31689c26fa13",
+    "answer": 2,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-e3": {
+    "fingerprint": "0e4fe12e457bf329",
+    "answer": 0,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-e4": {
+    "fingerprint": "178436f88c4ed528",
+    "answer": 1,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-e5": {
+    "fingerprint": "be76ab3881e8254a",
+    "answer": 3,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-m1": {
+    "fingerprint": "a0a7199b4e377eab",
+    "answer": 3,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-m2": {
+    "fingerprint": "8a66a4624b88a5e5",
+    "answer": 0,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-m3": {
+    "fingerprint": "f0b10a6e33b8f5ba",
+    "answer": 2,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-m4": {
+    "fingerprint": "f684a59ed22a1773",
+    "answer": 0,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-m5": {
+    "fingerprint": "d710325b2a9e2abe",
+    "answer": 1,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-h1": {
+    "fingerprint": "b3200ca36d6c5ed8",
+    "answer": 1,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-h2": {
+    "fingerprint": "8bb3139c0ae92dda",
+    "answer": 3,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-h3": {
+    "fingerprint": "2137530e397b41c4",
+    "answer": 2,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-h4": {
+    "fingerprint": "775ac7201b573bca",
+    "answer": 0,
+    "by": "gemini-4-hydrogen"
+  },
+  "er-h5": {
+    "fingerprint": "141520381b851270",
+    "answer": 2,
+    "by": "gemini-4-hydrogen"
+  },
+  "rc-e1": {
+    "fingerprint": "760ef3308a87323b",
+    "answer": 1,
+    "by": "gemini-3-flash-preview"
+  },
+  "rc-e2": {
+    "fingerprint": "d196c73ee4cc1d5e",
+    "answer": 2,
+    "by": "gemini-3-flash-preview"
+  },
+  "rc-e3": {
+    "fingerprint": "3600aac7158b7ac6",
+    "answer": 0,
+    "by": "gemini-3-flash-preview"
+  },
+  "rc-e4": {
+    "fingerprint": "28c86794cd61dedb",
+    "answer": 3,
+    "by": "gemini-3-flash-preview"
+  },
+  "rc-e5": {
+    "fingerprint": "cb5a0e172fe209f0",
+    "answer": 1,
+    "by": "gemini-3-flash-preview"
+  },
+  "rc-m1": {
+    "fingerprint": "4fb3aa1db8252675",
+    "answer": 2,
+    "by": "gemini-3-flash-preview"
+  },
+  "rc-m2": {
+    "fingerprint": "66949409548652c0",
+    "answer": 0,
+    "by": "gemini-3-flash-preview"
+  },
+  "rc-m3": {
+    "fingerprint": "3043ce3871bef99f",
+    "answer": 3,
+    "by": "gemini-3-flash-preview"
+  },
+  "rc-m4": {
+    "fingerprint": "7ac7e1d386446fc5",
+    "answer": 1,
+    "by": "gemini-3-flash-preview"
+  },
+  "rc-m5": {
+    "fingerprint": "22a908c82d795dd2",
+    "answer": 2,
+    "by": "gemini-3-flash-preview"
+  },
+  "rc-h1": {
+    "fingerprint": "fc22616e309546b9",
+    "answer": 3,
+    "by": "gemini-3.5-flash-lite"
+  },
+  "rc-h2": {
+    "fingerprint": "7e2554c5d997037f",
+    "answer": 1,
+    "by": "gemini-3.5-flash-lite"
+  },
+  "rc-h3": {
+    "fingerprint": "6abce2e0682b3bd3",
+    "answer": 0,
+    "by": "gemini-3.5-flash-lite"
+  },
+  "rc-h4": {
+    "fingerprint": "7a8494e15f909745",
+    "answer": 2,
+    "by": "gemini-3.5-flash-lite"
+  },
+  "rc-h5": {
+    "fingerprint": "28c70be1c2309e8f",
+    "answer": 1,
+    "by": "gemini-3.5-flash-lite"
+  },
+  "vo-e1": {
+    "fingerprint": "4ff4962a5fe2b363",
+    "answer": 2,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-e2": {
+    "fingerprint": "87406145964a9d23",
+    "answer": 0,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-e3": {
+    "fingerprint": "1fe8c010fc3fec27",
+    "answer": 1,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-e4": {
+    "fingerprint": "539e0f3e7207595a",
+    "answer": 3,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-e5": {
+    "fingerprint": "1db2727e8c9ea9ee",
+    "answer": 1,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-m1": {
+    "fingerprint": "0cf1515ffb0f024f",
+    "answer": 0,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-m2": {
+    "fingerprint": "7281b5c0c3034534",
+    "answer": 2,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-m3": {
+    "fingerprint": "29be9e51776d1c5f",
+    "answer": 3,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-m4": {
+    "fingerprint": "fd69818eb04c0997",
+    "answer": 1,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-m5": {
+    "fingerprint": "09a5457bf9fbbb92",
+    "answer": 0,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-h1": {
+    "fingerprint": "8e36a158256a9c84",
+    "answer": 2,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-h2": {
+    "fingerprint": "e059686bf0604e80",
+    "answer": 1,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-h3": {
+    "fingerprint": "2872c44b3d3ee93f",
+    "answer": 3,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-h4": {
+    "fingerprint": "a4e78aab98b05ef3",
+    "answer": 0,
+    "by": "gemini-3-flash-preview"
+  },
+  "vo-h5": {
+    "fingerprint": "62948a46ee0dc829",
+    "answer": 2,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-e1": {
+    "fingerprint": "8024fb983d1a961d",
+    "answer": 2,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-e2": {
+    "fingerprint": "f2d34ba1c8199bc0",
+    "answer": 0,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-e3": {
+    "fingerprint": "bb42ff4dfef38f58",
+    "answer": 3,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-e4": {
+    "fingerprint": "b69dbd4769bd2734",
+    "answer": 1,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-e5": {
+    "fingerprint": "bb12b6786d51cf32",
+    "answer": 0,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-m1": {
+    "fingerprint": "bf24602a45fa68e4",
+    "answer": 1,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-m2": {
+    "fingerprint": "cc45589cea6e361a",
+    "answer": 3,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-m3": {
+    "fingerprint": "90b8d73c800b26ea",
+    "answer": 2,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-m4": {
+    "fingerprint": "8e4d68ab5adddaee",
+    "answer": 0,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-m5": {
+    "fingerprint": "a788dba535f695ba",
+    "answer": 3,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-h1": {
+    "fingerprint": "22ffa4e39ac2c67d",
+    "answer": 1,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-h2": {
+    "fingerprint": "124a61929d350c59",
+    "answer": 2,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-h3": {
+    "fingerprint": "feb91151e07b9281",
+    "answer": 0,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-h4": {
+    "fingerprint": "39fb1e1cc45f9aa4",
+    "answer": 3,
+    "by": "gemini-3-flash-preview"
+  },
+  "pj-h5": {
+    "fingerprint": "7bc84aa4d6612b0e",
+    "answer": 1,
+    "by": "gemini-3-flash-preview"
+  }
+}

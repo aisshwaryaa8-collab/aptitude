@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T09:57:00Z",
+  "title": "Design System: Aptitude",
+  "extensions": {
+    "colorMeta": {
+      "page": {
+        "role": "page",
+        "displayName": "Page",
+        "canonical": "#eeefee",
+        "tonalRamp": [
+          "#252725",
+          "#404440",
+          "#5e645e",
+          "#798179",
+          "#999f99",
+          "#b5bab5",
+          "#d5d7d5",
+          "#f2f3f2"
+        ]
+      },
+      "surface": {
+        "role": "surface",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#7d7d7d",
+          "#9c9c9c",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "sunken": {
+        "role": "sunken",
+        "displayName": "Sunken",
+        "canonical": "#f4f6f4",
+        "tonalRamp": [
+          "#242924",
+          "#3c493c",
+          "#576b57",
+          "#708970",
+          "#92a592",
+          "#b0bfb0",
+          "#d2dad2",
+          "#f1f3f1"
+        ]
+      },
+      "ink": {
+        "role": "ink",
+        "displayName": "Ink",
+        "canonical": "#0b0f0d",
+        "tonalRamp": [
+          "#222a26",
+          "#384c42",
+          "#527061",
+          "#6a907d",
+          "#8cab9c",
+          "#adc3b8",
+          "#d0dcd6",
+          "#f1f4f2"
+        ]
+      },
+      "muted": {
+        "role": "muted",
+        "displayName": "Muted",
+        "canonical": "#525b56",
+        "tonalRamp": [
+          "#252826",
+          "#3f4642",
+          "#5c6660",
+          "#76837c",
+          "#96a19b",
+          "#b4bbb7",
+          "#d4d8d6",
+          "#f2f3f2"
+        ]
+      },
+      "line": {
+        "role": "line",
+        "displayName": "Line",
+        "canonical": "#dde2de",
+        "tonalRamp": [
+          "#242825",
+          "#3d483f",
+          "#59695c",
+          "#738777",
+          "#94a397",
+          "#b2bdb4",
+          "#d3d9d4",
+          "#f2f3f2"
+        ]
+      },
+      "control-line": {
+        "role": "control-line",
+        "displayName": "Control line",
+        "canonical": "#858f89",
+        "tonalRamp": [
+          "#252726",
+          "#3f4542",
+          "#5d6560",
+          "#78827c",
+          "#97a09b",
+          "#b5bbb7",
+          "#d4d8d6",
+          "#f2f3f2"
+        ]
+      },
+      "accent": {
+        "role": "accent",
+        "displayName": "Accent",
+        "canonical": "#00694f",
+        "tonalRamp": [
+          "#0b4134",
+          "#008564",
+          "#00c292",
+          "#00fabc",
+          "#38ffce",
+          "#70ffdc",
+          "#adffeb",
+          "#e9fbf7"
+        ]
+      },
+      "accent-soft": {
+        "role": "accent-soft",
+        "displayName": "Accent soft",
+        "canonical": "#e1f1e8",
+        "tonalRamp": [
+          "#1d3025",
+          "#2a5a3f",
+          "#3e845c",
+          "#50aa77",
+          "#77c097",
+          "#9ed2b4",
+          "#c7e5d4",
+          "#eff5f2"
+        ]
+      },
+      "action": {
+        "role": "action",
+        "displayName": "Action",
+        "canonical": "#0b0f0d",
+        "tonalRamp": [
+          "#222a26",
+          "#384c42",
+          "#527061",
+          "#6a907d",
+          "#8cab9c",
+          "#adc3b8",
+          "#d0dcd6",
+          "#f1f4f2"
+        ]
+      },
+      "on-action": {
+        "role": "on-action",
+        "displayName": "On action",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#7d7d7d",
+          "#9c9c9c",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "right": {
+        "role": "right",
+        "displayName": "Right",
+        "canonical": "#0b6b36",
+        "tonalRamp": [
+          "#103c24",
+          "#0c783d",
+          "#12b059",
+          "#17e372",
+          "#4bec93",
+          "#7ef2b2",
+          "#b5f7d3",
+          "#ebfaf1"
+        ]
+      },
+      "right-soft": {
+        "role": "right-soft",
+        "displayName": "Right soft",
+        "canonical": "#e2f4e8",
+        "tonalRamp": [
+          "#1a3222",
+          "#246038",
+          "#358d52",
+          "#45b56a",
+          "#6fc88d",
+          "#97d8ad",
+          "#c4e9d0",
+          "#eef6f1"
+        ]
+      },
+      "wrong": {
+        "role": "wrong",
+        "displayName": "Wrong",
+        "canonical": "#ad2218",
+        "tonalRamp": [
+          "#3b1512",
+          "#741710",
+          "#aa2118",
+          "#db2b1e",
+          "#e75a50",
+          "#ee8982",
+          "#f5bbb7",
+          "#f9eceb"
+        ]
+      },
+      "wrong-soft": {
+        "role": "wrong-soft",
+        "displayName": "Wrong soft",
+        "canonical": "#fdebe9",
+        "tonalRamp": [
+          "#3d1410",
+          "#7a160b",
+          "#b22010",
+          "#e52a15",
+          "#ee5949",
+          "#f3887c",
+          "#f8bbb4",
+          "#faeceb"
+        ]
+      },
+      "page-dark": {
+        "role": "page-dark",
+        "displayName": "Page dark",
+        "canonical": "#0b0f0d",
+        "tonalRamp": [
+          "#222a26",
+          "#384c42",
+          "#527061",
+          "#6a907d",
+          "#8cab9c",
+          "#adc3b8",
+          "#d0dcd6",
+          "#f1f4f2"
+        ]
+      },
+      "surface-dark": {
+        "role": "surface-dark",
+        "displayName": "Surface dark",
+        "canonical": "#151a17",
+        "tonalRamp": [
+          "#232926",
+          "#3b4941",
+          "#576b5f",
+          "#708a7a",
+          "#91a699",
+          "#b0bfb6",
+          "#d2dbd5",
+          "#f1f3f2"
+        ]
+      },
+      "sunken-dark": {
+        "role": "sunken-dark",
+        "displayName": "Sunken dark",
+        "canonical": "#1d2420",
+        "tonalRamp": [
+          "#232926",
+          "#3b4941",
+          "#566b5f",
+          "#6f8a7b",
+          "#91a69a",
+          "#b0bfb7",
+          "#d2dbd6",
+          "#f1f3f2"
+        ]
+      },
+      "ink-dark": {
+        "role": "ink-dark",
+        "displayName": "Ink dark",
+        "canonical": "#f1f5f2",
+        "tonalRamp": [
+          "#222b24",
+          "#374d3d",
+          "#517159",
+          "#689273",
+          "#8bac93",
+          "#acc4b2",
+          "#cfddd3",
+          "#f1f4f2"
+        ]
+      },
+      "muted-dark": {
+        "role": "muted-dark",
+        "displayName": "Muted dark",
+        "canonical": "#a8b3ac",
+        "tonalRamp": [
+          "#242826",
+          "#3e4741",
+          "#5a675f",
+          "#75857b",
+          "#95a29a",
+          "#b3bcb6",
+          "#d3d9d5",
+          "#f2f3f2"
+        ]
+      },
+      "line-dark": {
+        "role": "line-dark",
+        "displayName": "Line dark",
+        "canonical": "#29312c",
+        "tonalRamp": [
+          "#242926",
+          "#3c4841",
+          "#586a5f",
+          "#72887a",
+          "#93a499",
+          "#b1beb6",
+          "#d3dad5",
+          "#f1f3f2"
+        ]
+      },
+      "control-line-dark": {
+        "role": "control-line-dark",
+        "displayName": "Control line dark",
+        "canonical": "#75827a",
+        "tonalRamp": [
+          "#252826",
+          "#3f4641",
+          "#5c6660",
+          "#76847b",
+          "#96a19a",
+          "#b4bbb7",
+          "#d4d8d6",
+          "#f2f3f2"
+        ]
+      },
+      "accent-dark": {
+        "role": "accent-dark",
+        "displayName": "Accent dark",
+        "canonical": "#7fd6a4",
+        "tonalRamp": [
+          "#183424",
+          "#20643d",
+          "#2f9359",
+          "#3dbd73",
+          "#68cf94",
+          "#93dcb2",
+          "#c1ebd3",
+          "#eef7f2"
+        ]
+      },
+      "accent-soft-dark": {
+        "role": "accent-soft-dark",
+        "displayName": "Accent soft dark",
+        "canonical": "#17332a",
+        "tonalRamp": [
+          "#1c302a",
+          "#295b4b",
+          "#3c866e",
+          "#4eac8e",
+          "#76c1a9",
+          "#9dd3c1",
+          "#c7e6dc",
+          "#eff6f3"
+        ]
+      },
+      "action-dark": {
+        "role": "action-dark",
+        "displayName": "Action dark",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#7d7d7d",
+          "#9c9c9c",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "on-action-dark": {
+        "role": "on-action-dark",
+        "displayName": "On action dark",
+        "canonical": "#0b0f0d",
+        "tonalRamp": [
+          "#222a26",
+          "#384c42",
+          "#527061",
+          "#6a907d",
+          "#8cab9c",
+          "#adc3b8",
+          "#d0dcd6",
+          "#f1f4f2"
+        ]
+      },
+      "right-dark": {
+        "role": "right-dark",
+        "displayName": "Right dark",
+        "canonical": "#7ddb9d",
+        "tonalRamp": [
+          "#173521",
+          "#1d6836",
+          "#2a984f",
+          "#36c466",
+          "#63d48a",
+          "#8fe0ab",
+          "#bfedcf",
+          "#edf7f1"
+        ]
+      },
+      "right-soft-dark": {
+        "role": "right-soft-dark",
+        "displayName": "Right soft dark",
+        "canonical": "#142e1f",
+        "tonalRamp": [
+          "#1c3125",
+          "#285c3e",
+          "#3b875b",
+          "#4cae75",
+          "#74c396",
+          "#9bd4b3",
+          "#c6e6d4",
+          "#eff6f2"
+        ]
+      },
+      "wrong-dark": {
+        "role": "wrong-dark",
+        "displayName": "Wrong dark",
+        "canonical": "#ff9d92",
+        "tonalRamp": [
+          "#41110b",
+          "#850d00",
+          "#c21400",
+          "#fa1900",
+          "#ff4c38",
+          "#ff7f70",
+          "#ffb6ad",
+          "#fbebe9"
+        ]
+      },
+      "wrong-soft-dark": {
+        "role": "wrong-soft-dark",
+        "displayName": "Wrong soft dark",
+        "canonical": "#3a1b18",
+        "tonalRamp": [
+          "#311d1b",
+          "#5e2c27",
+          "#894039",
+          "#b15249",
+          "#c57a72",
+          "#d59f9a",
+          "#e7c8c5",
+          "#f6efef"
+        ]
+      },
+      "mesh-deep": {
+        "role": "mesh-deep",
+        "displayName": "Mesh deep",
+        "canonical": "#00543e",
+        "tonalRamp": [
+          "#0b4133",
+          "#008562",
+          "#00c28f",
+          "#00fab8",
+          "#38ffcb",
+          "#70ffda",
+          "#adffea",
+          "#e9fbf6"
+        ]
+      },
+      "mesh-teal": {
+        "role": "mesh-teal",
+        "displayName": "Mesh teal",
+        "canonical": "#006054",
+        "tonalRamp": [
+          "#0b413a",
+          "#008574",
+          "#00c2aa",
+          "#00fadb",
+          "#38ffe6",
+          "#70ffed",
+          "#adfff5",
+          "#e9fbf9"
+        ]
+      },
+      "mesh-leaf": {
+        "role": "mesh-leaf",
+        "displayName": "Mesh leaf",
+        "canonical": "#34a853",
+        "tonalRamp": [
+          "#183420",
+          "#1f6532",
+          "#2e9449",
+          "#3bbf5e",
+          "#67d083",
+          "#92dda6",
+          "#c1eccc",
+          "#eef7f0"
+        ]
+      },
+      "mesh-lime": {
+        "role": "mesh-lime",
+        "displayName": "Mesh lime",
+        "canonical": "#bed48a",
+        "tonalRamp": [
+          "#2b331a",
+          "#4f6124",
+          "#738e34",
+          "#94b743",
+          "#aeca6e",
+          "#c5d997",
+          "#dee9c3",
+          "#f4f6ee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles on the gradient."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Parts of a lesson."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Ideas within a part."
+      },
+      "question": {
+        "displayName": "Question",
+        "purpose": "The question being answered."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "detail": {
+        "displayName": "Detail",
+        "purpose": "Notes, counts and captions."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Pseudocode."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 1px 2px rgb(11 40 28 / 0.05), 0 12px 32px -16px rgb(11 40 28 / 0.22)",
+        "purpose": "Cards and floating bars."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "200ms",
+        "purpose": "Colour changes and the arrow nudge."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action. One per view.",
+      "html": "<button class=\"ds-primary\">Check answer</button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.5rem;border-radius:9999px;font:500 1rem var(--font-geist),sans-serif;cursor:pointer;transition:background-color .2s,opacity .2s;border:0;background:var(--action);color:var(--on-action)}.ds-primary:hover{opacity:.85}.ds-primary:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Any other action.",
+      "html": "<button class=\"ds-secondary\">Start again</button>",
+      "css": ".ds-secondary{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.5rem;border-radius:9999px;font:500 1rem var(--font-geist),sans-serif;cursor:pointer;transition:background-color .2s,opacity .2s;border:1px solid var(--control-line);background:var(--surface);color:var(--ink)}.ds-secondary:hover{background:var(--sunken)}.ds-secondary:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Button on the gradient",
+      "kind": "button",
+      "refersTo": "button-on-mesh",
+      "description": "White in both themes.",
+      "html": "<button class=\"ds-mesh\">Practise</button>",
+      "css": ".ds-mesh{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.5rem;border-radius:9999px;font:500 1rem var(--font-geist),sans-serif;cursor:pointer;transition:background-color .2s,opacity .2s;border:0;background:#fff;color:#0b0f0d}.ds-mesh:hover{background:rgb(255 255 255/.85)}.ds-mesh:focus-visible{outline:2.5px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Holds one subject.",
+      "html": "<section class=\"ds-card\">Card</section>",
+      "css": ".ds-card{border-radius:1.75rem;background:var(--surface);color:var(--ink);padding:2rem;box-shadow:var(--lift)}"
+    },
+    {
+      "name": "Answer option",
+      "kind": "input",
+      "refersTo": "answer-option",
+      "description": "One of four choices.",
+      "html": "<label class=\"ds-option\"><b>A</b>20%</label>",
+      "css": ".ds-option{display:flex;align-items:center;gap:.75rem;min-height:3.5rem;padding:.625rem .75rem;border:1.5px solid var(--control-line);border-radius:1.125rem;background:var(--surface);color:var(--ink);font:500 1.125rem var(--font-geist),sans-serif}.ds-option b{width:2rem;text-align:center;color:var(--muted)}.ds-option:hover{background:var(--sunken)}"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Finds a topic.",
+      "html": "<input class=\"ds-search\" type=\"search\" placeholder=\"Search topics\">",
+      "css": ".ds-search{height:3.5rem;width:100%;padding:0 1.25rem;border:1px solid var(--control-line);border-radius:9999px;background:var(--surface);color:var(--ink);font:400 1rem var(--font-geist),sans-serif}.ds-search::placeholder{color:var(--muted)}.ds-search:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Green shows where you are. Solid shows what you read.",
+    "overview": "A student opens this on a phone with 10 to 30 minutes to spare. A static green gradient marks the top of each page. Everything that must be read sits below it on solid white, or near-black in dark mode, with strong contrast and nothing moving.\n\nThe look comes from one reference the owner supplied: a rounded profile card on a soft green mesh, with black and white pill buttons. It was given for colour and card style only.",
+    "keyCharacteristics": [
+      "One gradient per page, always at the top, always still.",
+      "Large rounded cards that overlap the bottom edge of the gradient.",
+      "Black pill buttons in light mode, white in dark mode.",
+      "One typeface. Equal-width digits wherever numbers are compared.",
+      "Light and dark are equal, not a main theme and a spare."
+    ],
+    "rules": [
+      {
+        "name": "The Green Is Not a Button Rule",
+        "body": "Green never fills a button. Before checking, a chosen answer is black and white, so that green can only mean correct.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Signals Rule",
+        "body": "Right and wrong always have an icon and a word as well as a colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Steady Digits Rule",
+        "body": "Timers, scores, counts and tables use tabular figures, so numbers never jump.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Sideways Rule",
+        "body": "The page never scrolls sideways, down to 320 pixels. A wide formula, table or code block scrolls inside its own box and can be reached by keyboard.",
+        "section": "layout"
+      },
+      {
+        "name": "The Three Glass Rule",
+        "body": "Only the top bar, the timer and the score card may be glass, and never more than two on one screen. Each turns solid where blur isn't supported or the reader asks for less transparency.",
+        "section": "elevation & depth"
+      }
+    ],
+    "dos": [
+      "Do put anything longer than a sentence on a solid surface.",
+      "Do say how an answer was checked: worked out by code, run as code, or answered separately by a second AI model.",
+      "Do label AI work \"AI-generated\", and show both answers when two checks disagree.",
+      "Do keep touch targets at 44px or more.",
+      "Do write short, plain sentences. Name the button after what it does."
+    ],
+    "donts": [
+      "Don't use purple or blue gradients, glowing blobs or moving backgrounds.",
+      "Don't add glass anywhere beyond the three named places.",
+      "Don't use emoji as icons.",
+      "Don't add marketing heroes, slogans or filler copy.",
+      "Don't put white text on the pale lime end of the gradient.",
+      "Don't say or suggest that a question was \"asked in company X\"."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "12e51631fe7923600f14b7ecbbf43eb268ae83bd07e1ba6c23c74359d2f3babe"
+  }
+}

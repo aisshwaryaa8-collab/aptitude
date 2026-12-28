@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "verify": "tsx scripts/verify/run.ts",
+    "review": "tsx --env-file=.env.local scripts/review.mts",
     "test": "tsx scripts/test-progress.ts && tsx scripts/test-ai.mts",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint",

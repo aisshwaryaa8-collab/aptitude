@@ -20,7 +20,7 @@ Learn an aptitude topic, practise it at three levels, and see where accuracy or 
 
 ## Positioning
 
-Every built-in numerical answer is worked out a second time by code before the site can be built.
+Every built-in quantitative, logical and pseudocode answer is worked out a second time by code before the site can be built. Verbal answers can’t be proved by code, so a different AI model answers each one blind and must agree.
 
 ## Operating Context
 

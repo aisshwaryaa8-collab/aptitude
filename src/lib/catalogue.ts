@@ -1,4 +1,5 @@
-import { readyTopics } from "@content/index";
+import { allTopics } from "@content/index";
+import { givenHtml } from "./given";
 import { rich } from "./rich";
 import type { CatalogueTopic } from "./stats";
 import type { Level, Topic } from "./types";
@@ -10,13 +11,14 @@ export const outline = (title: string, topic: Topic): CatalogueTopic => ({
   questions: topic.questions.map(({ id, level }) => ({ id, level })),
 });
 
-export const catalogue: CatalogueTopic[] = readyTopics.map(({ title, topic }) => outline(title, topic));
+export const catalogue: CatalogueTopic[] = allTopics.map(({ title, topic }) => outline(title, topic));
 
 /** A question with its text already turned into HTML. */
 export type PracticeQuestion = {
   id: string;
   topic: string;
   level: Level;
+  given?: string;
   text: string;
   options: string[];
   answer: number;
@@ -28,7 +30,7 @@ export type PracticeQuestion = {
 };
 
 export const practiceQuestions = (slug: string) => {
-  const entry = readyTopics.find((t) => t.slug === slug);
+  const entry = allTopics.find((t) => t.slug === slug);
   return entry ? renderQuestions(entry.topic) : [];
 };
 
@@ -37,6 +39,7 @@ export function renderQuestions(topic: Topic): PracticeQuestion[] {
     id: q.id,
     topic: topic.slug,
     level: q.level,
+    given: q.given && givenHtml(q.given),
     text: rich(q.text),
     options: q.options.map(rich),
     answer: q.answer,

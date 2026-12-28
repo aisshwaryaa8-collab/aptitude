@@ -6,8 +6,9 @@ import { TopicStart } from "@/components/topic-start";
 import { Card } from "@/components/ui";
 import { anchor } from "@/lib/anchor";
 import { outline } from "@/lib/catalogue";
+import { givenHtml } from "@/lib/given";
 import { math } from "@/lib/rich";
-import type { Topic } from "@/lib/types";
+import type { Given, Topic } from "@/lib/types";
 
 const parts = [
   { id: "concept", label: "Concept" },
@@ -16,6 +17,10 @@ const parts = [
   { id: "traps", label: "Common traps" },
   { id: "practice", label: "Practice" },
 ];
+
+const GivenBlock = ({ given }: { given: Given }) => (
+  <div className="given mt-3" dangerouslySetInnerHTML={{ __html: givenHtml(given) }} />
+);
 
 /** A whole topic: lesson, formulas, shortcuts, traps and practice. Built-in and AI topics share it. */
 export function TopicView({
@@ -35,7 +40,8 @@ export function TopicView({
   children?: React.ReactNode;
 }) {
   const mine = outline(title, topic);
-  const shown = parts.filter(({ id }) => (id !== "formulas" && id !== "shortcuts" && id !== "traps") || topic[id].length > 0);
+  const formulas = topic.formulas.some((f) => f.tex) ? "Formulas" : "Key rules";
+  const shown = parts.map((p) => (p.id === "formulas" ? { ...p, label: formulas } : p)).filter(({ id }) => (id !== "formulas" && id !== "shortcuts" && id !== "traps") || topic[id].length > 0);
 
   return (
     <>
@@ -62,25 +68,27 @@ export function TopicView({
                   {c.body.map((b) => (
                     <Rich key={b} text={b} className="mt-2.5" />
                   ))}
+                  {c.code && <GivenBlock given={{ code: c.code }} />}
                 </div>
               ))}
               {topic.examples.map((e) => (
                 <div key={e.question} className="rounded-inner bg-sunken p-5 sm:p-6">
                   <h3 className="text-lg font-semibold">Worked example</h3>
+                  {e.given && <GivenBlock given={e.given} />}
                   <Rich text={e.question} className="mt-2" />
                   <ol className="mt-4 grid list-decimal gap-2 pl-5 marker:font-medium">
                     {e.steps.map((s) => (
                       <li key={s} className="pl-1"><Rich as="span" text={s} /></li>
                     ))}
                   </ol>
-                  <p className="mt-4 font-semibold">Answer: {e.answer}</p>
+                  <Rich text={`Answer: ${e.answer}`} className="mt-4 font-semibold" />
                 </div>
               ))}
             </div>
           </Card>
 
           {topic.formulas.length > 0 && <Card id="formulas" aria-labelledby="formulas-title">
-            <h2 id="formulas-title" className="text-3xl font-semibold">Formulas</h2>
+            <h2 id="formulas-title" className="text-3xl font-semibold">{formulas}</h2>
             <dl className="mt-4 divide-y divide-line">
               {topic.formulas.map((f) => (
                 <div key={f.name} id={anchor(f.name)} className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center">
@@ -88,7 +96,11 @@ export function TopicView({
                     <span className="block font-semibold">{f.name}</span>
                     <span className="block text-[0.9375rem] text-muted">{f.note}</span>
                   </dt>
-                  <dd tabIndex={0} className="overflow-x-auto overflow-y-hidden" dangerouslySetInnerHTML={{ __html: math(f.tex, true) }} />
+                  {f.tex ? (
+                    <dd tabIndex={0} className="overflow-x-auto overflow-y-hidden" dangerouslySetInnerHTML={{ __html: math(f.tex, true) }} />
+                  ) : (
+                    <dd><Rich as="span" text={f.rule!} /></dd>
+                  )}
                 </div>
               ))}
             </dl>

@@ -102,7 +102,7 @@ export function parseOption(option: string): { value: Fraction; unit: string } |
   }
   let unit = "";
   if (s.startsWith("₹")) { unit = "₹"; s = s.slice(1); }
-  const suffix = /(\\%|%| ?[a-z]+)$/i.exec(s);
+  const suffix = /(\\%|%| ?[a-z]+(?:\/[a-z]+)?(?: [a-z]+)*)$/i.exec(s);
   if (suffix) { unit = suffix[1].replace("\\", "").trim(); s = s.slice(0, suffix.index); }
   const value = evaluate(s.replace(/,/g, ""));
   return value && { value: value.mul(Fraction.of(sign)), unit };

@@ -1,6 +1,6 @@
 import katex from "katex";
 
-const escape = (s: string) =>
+export const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Renders TeX to HTML. Throws on invalid TeX, so mistakes fail the build. */

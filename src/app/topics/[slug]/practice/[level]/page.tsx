@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { findTopic, readyTopics } from "@content/index";
+import { findTopic, allTopics } from "@content/index";
 import { LevelPractice } from "@/components/level-practice";
 import { PracticeFrame, PracticeSkeleton } from "@/components/practice-frame";
 import { practiceQuestions } from "@/lib/catalogue";
@@ -10,7 +10,7 @@ import { LEVELS } from "@/lib/types";
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
-  readyTopics.flatMap(({ slug }) => LEVELS.map(({ id }) => ({ slug, level: id })));
+  allTopics.flatMap(({ slug }) => LEVELS.map(({ id }) => ({ slug, level: id })));
 
 type Props = { params: Promise<{ slug: string; level: string }> };
 

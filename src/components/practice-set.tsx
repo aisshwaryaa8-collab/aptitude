@@ -184,6 +184,7 @@ export function PracticeSet({
       </div>
 
       <Card className="mt-4">
+        {q.given && <div className="given mb-6" dangerouslySetInnerHTML={{ __html: q.given }} />}
         <fieldset disabled={checked}>
           <legend className="text-xl font-medium leading-normal sm:text-[1.375rem]">
             <Html html={q.text} />
@@ -201,7 +202,7 @@ export function PracticeSet({
               return (
                 <label
                   key={option}
-                  className={`flex min-h-14 items-center gap-3 rounded-inner border-[1.5px] px-3 py-2.5 text-lg transition-colors has-focus-visible:outline-[2.5px] has-focus-visible:outline-offset-3 has-focus-visible:outline-accent ${tone} ${
+                  className={`flex min-h-14 items-center gap-x-3 gap-y-1 rounded-inner max-[23rem]:flex-wrap border-[1.5px] px-3 py-2.5 text-lg transition-colors has-focus-visible:outline-[2.5px] has-focus-visible:outline-offset-3 has-focus-visible:outline-accent ${tone} ${
                     checked ? "cursor-default" : "hover:bg-sunken"
                   }`}
                 >
@@ -219,14 +220,14 @@ export function PracticeSet({
                   >
                     {LETTERS[i]}
                   </span>
-                  <Html html={q.options[option]} className="flex-1 font-medium tabular-nums" />
+                  <Html html={q.options[option]} className="min-w-0 flex-1 font-medium tabular-nums" />
                   {isAnswer && (
-                    <span className="flex items-center gap-1.5 text-base font-medium text-right-ink">
+                    <span className="flex items-center gap-1.5 text-base font-medium text-right-ink max-[23rem]:w-full max-[23rem]:pl-11">
                       <Check className="size-5" aria-hidden /> Correct
                     </span>
                   )}
                   {isMiss && (
-                    <span className="flex items-center gap-1.5 text-base font-medium text-wrong">
+                    <span className="flex items-center gap-1.5 text-base font-medium text-wrong max-[23rem]:w-full max-[23rem]:pl-11">
                       <X className="size-5" aria-hidden /> Your answer
                     </span>
                   )}

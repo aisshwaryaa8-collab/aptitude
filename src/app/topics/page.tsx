@@ -13,7 +13,7 @@ export default function TopicsPage() {
     title: t.title,
     keywords: [...t.aliases, ...t.section.aliases],
     section: { id: t.section.id, title: t.section.title },
-    ready: catalogue.find((c) => c.slug === t.slug),
+    outline: catalogue.find((c) => c.slug === t.slug)!,
   }));
   return (
     <>

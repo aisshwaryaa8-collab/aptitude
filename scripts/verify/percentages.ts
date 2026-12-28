@@ -1,25 +1,6 @@
-import { Fraction } from "../../src/lib/exact/fraction";
+import { down, F, only, pct, up, type Checks } from "./lib";
 
-/**
- * Independent checks. Each one starts from the facts in the question and does
- * not import the stored answer or copy the solution's method: where possible it
- * searches for the value that makes the question's story come true.
- */
-const F = Fraction.of;
-const pct = (p: number | Fraction, of: number | Fraction) => F(p).mul(F(of)).div(F(100));
-const up = (v: number | Fraction, p: number) => F(v).add(pct(p, v));
-const down = (v: number | Fraction, p: number) => F(v).sub(pct(p, v));
-
-/** The one value in 0, step, 2*step ... max that satisfies the test. */
-function only(max: number, test: (v: Fraction) => boolean, step = "1"): Fraction {
-  const hits: Fraction[] = [];
-  const s = F(step);
-  for (let v = F(0); Number(v.n) / Number(v.d) <= max; v = v.add(s)) if (test(v)) hits.push(v);
-  if (hits.length !== 1) throw new Error(`Expected one solution, found ${hits.length}`);
-  return hits[0];
-}
-
-export const checks: Record<string, () => Fraction> = {
+export const checks: Checks = {
   "pct-e1": () => {
     let total = F(0); // add 240/100 thirty-five times
     for (let i = 0; i < 35; i++) total = total.add(F(240).div(F(100)));

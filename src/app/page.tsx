@@ -22,32 +22,20 @@ export default function Home() {
             <SearchField />
           </form>
           <ul className="mt-6 grid gap-x-10 sm:grid-cols-2">
-            {sections.map((s) => {
-              const ready = s.topics.filter((t) => t.topic).length;
-              const text = (
-                <span className="min-w-0 flex-1">
-                  <span className={`block text-lg font-semibold tracking-tight ${ready ? "" : "text-muted"}`}>{s.title}</span>
-                  <span className="block text-[0.9375rem] text-muted tabular-nums">
-                    {ready ? `${ready} of ${s.topics.length} topics ready` : `${s.topics.length} topics, coming later`}
+            {sections.map((s) => (
+              <li key={s.id} className="border-b border-line last:border-0 sm:nth-last-2:border-0">
+                <Link href={`/topics#${s.id}`} className="group flex min-h-18 items-center gap-4 py-3">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-lg font-semibold tracking-tight">{s.title}</span>
+                    <span className="block text-[0.9375rem] text-muted tabular-nums">{s.topics.length} topics</span>
                   </span>
-                </span>
-              );
-              return (
-                <li key={s.id} className="border-b border-line last:border-0 sm:nth-last-2:border-0">
-                  {ready ? (
-                    <Link href={`/topics#${s.id}`} className="group flex min-h-18 items-center gap-4 py-3">
-                      {text}
-                      <ArrowRight
-                        className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden
-                      />
-                    </Link>
-                  ) : (
-                    <div className="flex min-h-18 items-center py-3">{text}</div>
-                  )}
-                </li>
-              );
-            })}
+                  <ArrowRight
+                    className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden
+                  />
+                </Link>
+              </li>
+            ))}
           </ul>
         </Card>
         </HomeBody>

@@ -94,6 +94,7 @@ export function ScoreCard({
                   />
                 </summary>
                 <div className="pb-6 sm:pl-[10.5rem]">
+                  {q.given && <div className="given mb-5" dangerouslySetInnerHTML={{ __html: q.given }} />}
                   <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">
                     {a.result === "wrong" && a.picked !== null && (
                       <>

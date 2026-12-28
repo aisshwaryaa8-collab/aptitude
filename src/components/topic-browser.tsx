@@ -19,7 +19,7 @@ type BrowserTopic = {
   /** Other words that should find it. */
   keywords: string[];
   section: { id: string; title: string };
-  ready?: CatalogueTopic;
+  outline: CatalogueTopic;
 };
 
 function describe(topic: CatalogueTopic, attempts: Attempt[]) {
@@ -55,16 +55,15 @@ export function TopicBrowser({ topics }: { topics: BrowserTopic[] }) {
   const searching = normalise(query) !== "";
 
   const found = search(topics, query, (t) => [t.title, ...t.keywords, t.section.title].join(" "));
-  const later = found.filter((t) => !t.ready);
   const made = useAiTopics();
   const mine = search(made, query, (t) => t.title);
   const total = found.length + mine.length;
   const none = total === 0;
-  const ready = (none ? topics : found).filter((t) => t.ready);
+  const shown = none ? topics : found;
 
-  // Offer AI only for something the site can't open yet. An unfinished topic lends its proper name.
+  // Offer AI only for something the site doesn't have.
   const wanted = query.trim().replace(/\s+/g, " ");
-  const offer = !searching || found.some((t) => t.ready) || made.some((t) => t.slug === topicSlug(wanted)) ? null : later.length === 1 ? later[0].title : wanted.charAt(0).toUpperCase() + wanted.slice(1);
+  const offer = !searching || found.length || made.some((t) => t.slug === topicSlug(wanted)) ? null : wanted.charAt(0).toUpperCase() + wanted.slice(1);
 
   return (
     <>
@@ -86,30 +85,25 @@ export function TopicBrowser({ topics }: { topics: BrowserTopic[] }) {
 
       {offer && <MakeTopic name={offer} />}
 
-      {ready.length > 0 && (
-        <section className="mt-9" aria-labelledby="ready-title">
-          <h2 id="ready-title" className="text-2xl font-semibold">Ready now</h2>
-          {bySection(ready).map((s) => (
-            <div key={s.id} id={s.id} className="mt-4">
-              <h3 className="text-[0.9375rem] font-medium tracking-normal text-muted">{s.title}</h3>
-              <ul className="grid gap-x-10 sm:grid-cols-2">
-                {s.topics.map((t) => (
-                  <li key={t.slug} className="border-b border-line">
-                    <Link href={`/topics/${t.slug}`} className="group flex min-h-16 items-center gap-3 py-2">
-                      <span className="flex-1 text-lg font-semibold">{t.title}</span>
-                      <span className="text-[0.9375rem] text-muted tabular-nums">{describe(t.ready!, attempts)}</span>
-                      <ArrowRight
-                        className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden
-                      />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      {bySection(shown).map((s) => (
+        <section key={s.id} id={s.id} className="mt-10" aria-labelledby={`${s.id}-title`}>
+          <h2 id={`${s.id}-title`} className="text-2xl font-semibold">{s.title}</h2>
+          <ul className="mt-2 grid gap-x-10 sm:grid-cols-2">
+            {s.topics.map((t) => (
+              <li key={t.slug} className="border-b border-line">
+                <Link href={`/topics/${t.slug}`} className="group flex min-h-16 items-center gap-3 py-2">
+                  <span className="flex-1 text-lg font-semibold">{t.title}</span>
+                  <span className="text-[0.9375rem] text-muted tabular-nums">{describe(t.outline, attempts)}</span>
+                  <ArrowRight
+                    className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
-      )}
+      ))}
 
       {mine.length > 0 && (
         <section className="mt-12" aria-labelledby="ai-title">
@@ -125,24 +119,6 @@ export function TopicBrowser({ topics }: { topics: BrowserTopic[] }) {
               </li>
             ))}
           </ul>
-        </section>
-      )}
-
-      {later.length > 0 && (
-        <section className="mt-12" aria-labelledby="later-title">
-          <h2 id="later-title" className="text-2xl font-semibold">Coming later</h2>
-          <div className="mt-4 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-            {bySection(later).map((s) => (
-              <div key={s.id}>
-                <h3 className="font-semibold tracking-normal">{s.title}</h3>
-                <ul className="mt-2 grid gap-1.5 text-muted">
-                  {s.topics.map((t) => (
-                    <li key={t.slug}>{t.title}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
         </section>
       )}
     </>
