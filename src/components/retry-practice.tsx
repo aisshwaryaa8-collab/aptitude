@@ -1,8 +1,10 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import type { PracticeQuestion } from "@/lib/catalogue";
-import { getProgress } from "@/lib/progress";
+import { newSet } from "@/lib/open-set";
+import { getProgress, loadSet, type OpenSet } from "@/lib/progress";
 import { retryList, type CatalogueTopic } from "@/lib/stats";
 import { useProgress } from "@/lib/use-progress";
 import { useQuestions } from "@/lib/use-questions";
@@ -17,8 +19,14 @@ export function RetryPractice({ topics }: { topics: CatalogueTopic[] }) {
 }
 
 function Batch({ topics }: { topics: CatalogueTopic[] }) {
-  // Fixed when the page opens: answering correctly must not reshuffle the set.
-  const [batch] = useState(() => retryList(topics, getProgress().attempts).slice(0, BATCH));
+  const params = useSearchParams();
+  // Fixed when the page opens: answering correctly must not change the set.
+  const [open] = useState(() => loadSet(params.get("set")));
+  const [batch] = useState(
+    () =>
+      open?.questions.map((s) => ({ q: s.id, topic: s.topic })) ??
+      retryList(topics, getProgress().attempts).slice(0, BATCH),
+  );
   const { questions, failed, retry } = useQuestions(batch.map((a) => a.topic));
 
   if (!batch.length)
@@ -43,11 +51,11 @@ function Batch({ topics }: { topics: CatalogueTopic[] }) {
     );
   if (!questions) return <PracticeSkeleton />;
 
-  return (
-    <PracticeSet
-      label="Retry"
-      questions={batch.map((a) => questions.get(a.q)).filter((q): q is PracticeQuestion => !!q)}
-      exit={{ href: "/progress", label: "See progress" }}
-    />
-  );
+  const list = batch.map((a) => questions.get(a.q)).filter((q): q is PracticeQuestion => !!q);
+  return <Ready open={open?.questions.length === list.length ? open : null} questions={list} />;
+}
+
+function Ready({ open, questions }: { open: OpenSet | null; questions: PracticeQuestion[] }) {
+  const [start] = useState(() => open ?? newSet(questions, "Retry", getProgress().attempts));
+  return <PracticeSet start={start} questions={questions} exit={{ href: "/progress", label: "See progress" }} />;
 }

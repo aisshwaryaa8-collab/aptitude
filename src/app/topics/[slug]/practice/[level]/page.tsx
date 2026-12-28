@@ -5,6 +5,7 @@ import { findTopic, readyTopics } from "@content/index";
 import { LevelPractice } from "@/components/level-practice";
 import { PracticeFrame, PracticeSkeleton } from "@/components/practice-frame";
 import { practiceQuestions } from "@/lib/catalogue";
+import { practiceHref } from "@/lib/stats";
 import { LEVELS } from "@/lib/types";
 
 export const dynamicParams = false;
@@ -32,7 +33,7 @@ export default async function PracticePage({ params }: Props) {
           key={level}
           questions={practiceQuestions(slug).filter((q) => q.level === level)}
           label={LEVELS[index].label}
-          next={next && { href: `/topics/${slug}/practice/${next.id}`, label: `Go to ${next.label}` }}
+          next={next && { href: practiceHref(slug, next.id, "continue"), label: `Go to ${next.label}` }}
           exit={{ href: "/progress", label: "See progress" }}
         />
       </Suspense>

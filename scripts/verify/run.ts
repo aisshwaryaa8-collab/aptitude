@@ -57,7 +57,13 @@ function verifyTopic(topic: Topic) {
     if (ids.has(q.id)) errors.push(`${q.id}: duplicate id`);
     ids.add(q.id);
 
-    [q.text, ...q.options, ...q.steps, q.fastest, q.trap ?? ""].forEach((s) => checkText(q.id, s));
+    [q.text, ...q.options, ...q.steps, q.fastest, q.trap?.text ?? ""].forEach((s) => checkText(q.id, s));
+
+    const headings = [...topic.concept.map((c) => c.title), ...[...topic.formulas, ...topic.shortcuts].map((x) => x.name)];
+    if (!headings.includes(q.lesson)) errors.push(`${q.id}: no lesson heading "${q.lesson}"`);
+    if (q.trap?.option === q.answer) errors.push(`${q.id}: the trap points at the right answer`);
+    if (q.trap && !plain(q.trap.text).includes(plain(q.options[q.trap.option])))
+      errors.push(`${q.id}: the trap does not mention its own option`);
 
     const check = checks[q.id];
     if (!check) {

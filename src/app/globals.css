@@ -19,6 +19,7 @@
   --right-soft: #e2f4e8;
   --wrong: #ad2218;
   --wrong-soft: #fdebe9;
+  --wrong-on-glass: #8f1a12;
   --glass: rgb(255 255 255 / 0.72);
   --glass-solid: #ffffff;
   --lift: 0 1px 2px rgb(11 40 28 / 0.05), 0 12px 32px -16px rgb(11 40 28 / 0.22);
@@ -41,6 +42,7 @@
   --right-soft: #142e1f;
   --wrong: #ff9d92;
   --wrong-soft: #3a1b18;
+  --wrong-on-glass: #ff9d92;
   --glass: rgb(16 22 19 / 0.7);
   --glass-solid: #151a17;
   --lift: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
@@ -63,6 +65,7 @@
   --color-right-soft: var(--right-soft);
   --color-wrong: var(--wrong);
   --color-wrong-soft: var(--wrong-soft);
+  --color-wrong-on-glass: var(--wrong-on-glass);
   --shadow-lift: var(--lift);
   --radius-card: 1.75rem;
   --radius-inner: 1.125rem;

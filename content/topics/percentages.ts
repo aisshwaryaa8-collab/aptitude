@@ -146,6 +146,7 @@ export const percentages: Topic = {
         r`$\frac{35 \times 240}{100} = \frac{8400}{100} = 84$.`,
       ],
       fastest: r`$10\%$ of $240$ is $24$. Then $24 \times 3.5 = 84$.`,
+      lesson: "Per cent means out of 100",
     },
     {
       id: "pct-e2",
@@ -158,6 +159,7 @@ export const percentages: Topic = {
         r`Turn it into a percentage: $\frac{432}{600} \times 100\% = 72\%$.`,
       ],
       fastest: r`Out of $600$, each per cent is $6$ marks, so $432 \div 6 = 72$. The answer is 72%.`,
+      lesson: "One number as a percentage of another",
     },
     {
       id: "pct-e3",
@@ -170,7 +172,8 @@ export const percentages: Topic = {
         r`Add it to the old price: $800 + 120 = 920$. The new price is ₹920.`,
       ],
       fastest: r`Multiply once: $800 \times 1.15 = 920$, which is ₹920.`,
-      trap: "₹815 adds 15 rupees instead of 15 per cent.",
+      trap: { option: 0, text: "₹815 adds 15 rupees instead of 15 per cent." },
+      lesson: "A percentage change is a multiplier",
     },
     {
       id: "pct-e4",
@@ -183,7 +186,8 @@ export const percentages: Topic = {
         r`Divide both sides by $0.4$: $N = 64 \div 0.4 = 160$.`,
       ],
       fastest: r`$40\%$ is $64$, so $10\%$ is $64 \div 4 = 16$, and $100\%$ is $16 \times 10 = 160$.`,
-      trap: "25.6 is 40% of 64. The question says 64 is already the 40%.",
+      trap: { option: 0, text: "25.6 is 40% of 64. The question says 64 is already the 40%." },
+      lesson: "Per cent means out of 100",
     },
     {
       id: "pct-e5",
@@ -196,7 +200,8 @@ export const percentages: Topic = {
         r`$\frac{18}{45} \times 100\% = \frac{2}{5} \times 100\% = 40\%$.`,
       ],
       fastest: r`Cancel first: $\frac{18}{45} = \frac{2}{5}$, and $\frac{2}{5} = 40\%$.`,
-      trap: "250% comes from dividing 45 by 18, which uses the wrong whole.",
+      trap: { option: 3, text: "250% comes from dividing 45 by 18, which uses the wrong whole." },
+      lesson: "One number as a percentage of another",
     },
 
     // ---------- Medium ----------
@@ -212,7 +217,8 @@ export const percentages: Topic = {
         r`The comparison is with Asha, so the base is $125$: $\frac{25}{125} \times 100\% = 20\%$.`,
       ],
       fastest: r`Use $\frac{r}{100 + r}$ with $r = 25$: $\frac{25}{125} = \frac{1}{5}$, which is 20%.`,
-      trap: "25% keeps Bala as the base, but the question compares with Asha.",
+      trap: { option: 2, text: "25% keeps Bala as the base, but the question compares with Asha." },
+      lesson: "Undoing a rise of r%",
     },
     {
       id: "pct-m2",
@@ -226,7 +232,8 @@ export const percentages: Topic = {
         r`The price went from $100$ to $96$, which is a 4% decrease.`,
       ],
       fastest: r`An equal rise and fall always give a net fall of $\frac{x^2}{100}\%$. Here $\frac{20 \times 20}{100} = 4$, so a 4% decrease.`,
-      trap: "“No change” assumes both 20% figures use the same base. The second one acts on the higher price.",
+      trap: { option: 0, text: "“No change” assumes both 20% figures use the same base. The second one acts on the higher price." },
+      lesson: "Equal rise and fall",
     },
     {
       id: "pct-m3",
@@ -240,7 +247,8 @@ export const percentages: Topic = {
         r`So the family buys $62.5\%$ of the old quantity, a cut of $100 - 62.5 = 37.5$ per cent. The answer is 37.5%.`,
       ],
       fastest: r`Use $\frac{r}{100 + r}$ with $r = 60$: $\frac{60}{160} = \frac{3}{8}$, which is 37.5%.`,
-      trap: "62.5% is the share the family still buys, not the cut.",
+      trap: { option: 3, text: "62.5% is the share the family still buys, not the cut." },
+      lesson: "Undoing a rise of r%",
     },
     {
       id: "pct-m4",
@@ -253,7 +261,8 @@ export const percentages: Topic = {
         r`Year 2 grows from the new figure: $55000 \times 1.1 = 60500$. The population is 60,500.`,
       ],
       fastest: r`Two rises of $10\%$ make $21\%$. Then $50000 \times 1.21 = 60500$, which is 60,500.`,
-      trap: "60,000 adds 10% twice on the original 50,000 and misses the growth on the growth.",
+      trap: { option: 2, text: "60,000 adds 10% twice on the original 50,000 and misses the growth on the growth." },
+      lesson: "A percentage change is a multiplier",
     },
     {
       id: "pct-m5",
@@ -266,7 +275,8 @@ export const percentages: Topic = {
         r`That is $40\%$ of the maximum, so the maximum is $200 \div 0.4 = 500$.`,
       ],
       fastest: r`Pass mark $178 + 22 = 200$ is $40\%$. Multiply by $2.5$ to reach $100\%$: $200 \times 2.5 = 500$.`,
-      trap: "445 treats her own score of 178 as the pass mark.",
+      trap: { option: 1, text: "445 treats her own score of 178 as the pass mark." },
+      lesson: "Per cent means out of 100",
     },
 
     // ---------- Hard ----------
@@ -283,7 +293,8 @@ export const percentages: Topic = {
         r`Valid votes are $90\%$ of the votes polled, so the total is $9000 \div 0.9 = 10000$, or 10,000 votes.`,
       ],
       fastest: r`The margin as a share of all votes is $0.9 \times 0.2 = 0.18$. Then $1800 \div 0.18 = 10000$, which is 10,000.`,
-      trap: "9,000 is the number of valid votes. The question asks for votes polled.",
+      trap: { option: 0, text: "9,000 is the number of valid votes. The question asks for votes polled." },
+      lesson: "Per cent means out of 100",
     },
     {
       id: "pct-h2",
@@ -298,7 +309,8 @@ export const percentages: Topic = {
         r`Dried weight: $9 \div 0.9 = 10$, so 10 kg.`,
       ],
       fastest: r`Solid stays equal, so multiply by the ratio of solid shares: $45 \times \frac{20}{90} = 10$, or 10 kg.`,
-      trap: "9 kg is the solid alone. Dried grapes still hold 10% water.",
+      trap: { option: 1, text: "9 kg is the solid alone. Dried grapes still hold 10% water." },
+      lesson: "Per cent means out of 100",
     },
     {
       id: "pct-h3",
@@ -313,6 +325,7 @@ export const percentages: Topic = {
         r`So $55\%$ of the students is $330$, and the total is $330 \div 0.55 = 600$.`,
       ],
       fastest: r`Both $= 70 + 65 - 80 = 55$ per cent. Then $330 \div 55 = 6$ students per one per cent, and $6 \times 100 = 600$.`,
+      lesson: "Per cent means out of 100",
     },
     {
       id: "pct-h4",
@@ -327,7 +340,8 @@ export const percentages: Topic = {
         r`Check: the old price was $32 \div 0.8 = 40$. The family bought $800 \div 40 = 20$ kg before and $800 \div 32 = 25$ kg now, which is 5 kg more.`,
       ],
       fastest: r`Reduced price is the money saved divided by the extra quantity: $\frac{0.2 \times 800}{5} = 32$, or ₹32.`,
-      trap: "₹40 is the original price. The question asks for the reduced one.",
+      trap: { option: 2, text: "₹40 is the original price. The question asks for the reduced one." },
+      lesson: "A percentage change is a multiplier",
     },
     {
       id: "pct-h5",
@@ -342,7 +356,8 @@ export const percentages: Topic = {
         r`Rise in savings: $\frac{37.5 - 25}{25} \times 100\% = 50\%$.`,
       ],
       fastest: r`On an income of $100$, income goes up by $20$ and spending by $7.5$, so savings go up by $20 - 7.5 = 12.5$. Against old savings of $25$: $\frac{12.5}{25} = 50\%$.`,
-      trap: "37.5% uses the new savings figure as if it were the percentage rise.",
+      trap: { option: 2, text: "37.5% uses the new savings figure as if it were the percentage rise." },
+      lesson: "Percentage change",
     },
   ],
 };

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { sections } from "@content/index";
+import { allTopics } from "@content/index";
 import { TopicBrowser } from "@/components/topic-browser";
 import { Card } from "@/components/ui";
 import { catalogue } from "@/lib/catalogue";
@@ -8,15 +8,12 @@ import { catalogue } from "@/lib/catalogue";
 export const metadata: Metadata = { title: "Topics" };
 
 export default function TopicsPage() {
-  const list = sections.map((s) => ({
-    id: s.id,
-    title: s.title,
-    topics: s.topics.map((t) => ({
-      slug: t.slug,
-      title: t.title,
-      aliases: t.aliases,
-      ready: catalogue.find((c) => c.slug === t.slug),
-    })),
+  const list = allTopics.map((t) => ({
+    slug: t.slug,
+    title: t.title,
+    keywords: [...t.aliases, ...t.section.aliases],
+    section: { id: t.section.id, title: t.section.title },
+    ready: catalogue.find((c) => c.slug === t.slug),
   }));
   return (
     <>
@@ -26,7 +23,7 @@ export default function TopicsPage() {
       <div className="px-4 pb-20 sm:px-6">
         <Card className="mx-auto -mt-14 max-w-6xl">
           <Suspense fallback={<div className="h-14 rounded-full bg-sunken" />}>
-            <TopicBrowser sections={list} />
+            <TopicBrowser topics={list} />
           </Suspense>
         </Card>
       </div>

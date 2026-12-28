@@ -155,6 +155,50 @@ export function setShowTimer(showTimer: boolean) {
 
 export const exportProgress = () => serialise(getProgress().attempts);
 
+// ---------- The set being practised ----------
+
+export type SetAnswer = {
+  q: string;
+  /** Index of the chosen option as written, before shuffling. Null if skipped or not known. */
+  picked: number | null;
+  result: Result;
+  ms: number;
+  /** Answered in an earlier visit, not in this set. */
+  earlier?: true;
+};
+
+export type OpenSet = {
+  id: string;
+  label: string;
+  startedAt: number;
+  /** `order` lists the options as shown, by their written index. */
+  questions: { id: string; topic: string; order: number[] }[];
+  answers: SetAnswer[];
+  index: number;
+  picked: number | null;
+  /** Set once the current question is checked. */
+  finalMs: number | null;
+  /** Time already spent on the current question. */
+  elapsed: number;
+};
+
+/** Kept for this tab only, so refreshing or going back returns to the same place. */
+export function saveSet(set: OpenSet) {
+  try {
+    sessionStorage.setItem(`${APP}.set.${set.id}`, JSON.stringify(set));
+  } catch {} // Practice still works; only the place is lost on refresh.
+}
+
+export function loadSet(id: string | null): OpenSet | null {
+  if (!id) return null;
+  try {
+    const set = JSON.parse(sessionStorage.getItem(`${APP}.set.${id}`) ?? "null");
+    return isObject(set) && Array.isArray(set.questions) && Array.isArray(set.answers) ? (set as OpenSet) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Adds the file's answers to what is already here. Nothing is replaced or removed. */
 export function importProgress(text: string): { ok: true; added: number; already: number; unreadable: number } | { ok: false; error: string } {
   const parsed = parseExport(text);

@@ -6,7 +6,7 @@ const pill =
 
 export const buttonStyles = {
   primary: `${pill} bg-action text-on-action hover:opacity-85 disabled:cursor-not-allowed disabled:bg-sunken disabled:text-muted disabled:opacity-100`,
-  secondary: `${pill} border border-control-line bg-surface text-ink hover:bg-sunken`,
+  secondary: `${pill} border border-control-line bg-surface text-ink hover:bg-sunken disabled:cursor-not-allowed disabled:border-line disabled:text-muted disabled:hover:bg-surface`,
   plain: `${pill} hover:bg-sunken`,
   /** For use on the gradient, in either theme. */
   onMesh: `${pill} bg-white text-[#0b0f0d] hover:bg-white/85`,

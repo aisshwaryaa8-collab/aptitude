@@ -14,8 +14,10 @@ export type Question = {
   steps: string[];
   /** Quickest reliable method under exam conditions. */
   fastest: string;
-  /** Why the most tempting wrong option is wrong. */
-  trap?: string;
+  /** Why one tempting wrong option is wrong. `option` is its index. */
+  trap?: { option: 0 | 1 | 2 | 3; text: string };
+  /** Heading of the concept, formula or shortcut to read after a mistake. */
+  lesson: string;
 };
 
 export type Topic = {

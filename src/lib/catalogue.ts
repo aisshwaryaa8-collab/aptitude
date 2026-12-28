@@ -20,7 +20,9 @@ export type PracticeQuestion = {
   answer: number;
   steps: string[];
   fastest: string;
-  trap?: string;
+  trap?: { option: number; html: string };
+  /** Heading in the topic page to read after a mistake. */
+  lesson: string;
 };
 
 export function practiceQuestions(slug: string): PracticeQuestion[] {
@@ -34,6 +36,7 @@ export function practiceQuestions(slug: string): PracticeQuestion[] {
     answer: q.answer,
     steps: q.steps.map(rich),
     fastest: rich(q.fastest),
-    trap: q.trap && rich(q.trap),
+    trap: q.trap && { option: q.trap.option, html: rich(q.trap.text) },
+    lesson: q.lesson,
   }));
 }

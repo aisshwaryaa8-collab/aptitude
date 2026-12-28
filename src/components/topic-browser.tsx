@@ -5,80 +5,103 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Attempt } from "@/lib/progress";
+import { normalise, search } from "@/lib/search";
 import { percent, topicStats, type CatalogueTopic } from "@/lib/stats";
 import { useProgress } from "@/lib/use-progress";
 import { SearchField } from "./search-field";
+import { Button } from "./ui";
 
-export type BrowserSection = {
-  id: string;
+type BrowserTopic = {
+  slug: string;
   title: string;
-  topics: { slug: string; title: string; aliases: string[]; ready?: CatalogueTopic }[];
+  /** Other words that should find it. */
+  keywords: string[];
+  section: { id: string; title: string };
+  ready?: CatalogueTopic;
 };
-
-const normalise = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
 
 function describe(topic: CatalogueTopic, attempts: Attempt[]) {
   const s = topicStats(topic, attempts);
   return s ? `${s.done} of ${topic.questions.length} done, ${percent(s.accuracy)}` : `${topic.questions.length} questions`;
 }
 
-export function TopicBrowser({ sections }: { sections: BrowserSection[] }) {
+const bySection = (topics: BrowserTopic[]) =>
+  [...new Set(topics.map((t) => t.section.id))].map((id) => {
+    const mine = topics.filter((t) => t.section.id === id);
+    return { ...mine[0].section, topics: mine };
+  });
+
+export function TopicBrowser({ topics }: { topics: BrowserTopic[] }) {
   const initial = useSearchParams().get("q") ?? "";
   const [query, setQuery] = useState(initial);
   const attempts = useProgress()?.attempts ?? [];
-  const words = normalise(query).split(" ").filter(Boolean);
+  const searching = normalise(query) !== "";
 
-  const shown = sections
-    .map((s) => ({
-      ...s,
-      topics: s.topics.filter((t) => {
-        const text = normalise([t.title, ...t.aliases, s.title].join(" "));
-        return words.every((w) => text.includes(w));
-      }),
-    }))
-    .filter((s) => s.topics.length > 0);
-  const count = shown.reduce((n, s) => n + s.topics.length, 0);
+  const found = search(topics, query, (t) => [t.title, ...t.keywords, t.section.title].join(" "));
+  const none = found.length === 0;
+  const ready = (none ? topics : found).filter((t) => t.ready);
+  const later = found.filter((t) => !t.ready);
 
   return (
     <>
       <form role="search" onSubmit={(e) => e.preventDefault()}>
         <SearchField value={query} onChange={(e) => setQuery(e.target.value)} />
       </form>
-      <p role="status" className={words.length ? "mt-4 text-muted" : "sr-only"}>
-        {count === 0
-          ? `No topic matches “${query.trim()}”. Check the spelling or try a shorter word.`
-          : `${count} ${count === 1 ? "topic" : "topics"}`}
-      </p>
-      {shown.map((s) => (
-        <section key={s.id} id={s.id} className="mt-10" aria-labelledby={`${s.id}-title`}>
-          <h2 id={`${s.id}-title`} className="text-xl font-semibold">
-            {s.title}
-          </h2>
-          <ul className="mt-2 grid gap-x-10 sm:grid-cols-2">
-            {s.topics.map((t) => (
-              <li key={t.slug} className="border-b border-line">
-                {t.ready ? (
-                  <Link href={`/topics/${t.slug}`} className="group flex min-h-14 items-center gap-3 py-2">
-                    <span className="flex-1 font-medium">{t.title}</span>
-                    <span className="text-[0.9375rem] text-muted tabular-nums">
-                      {describe(t.ready, attempts)}
-                    </span>
-                    <ArrowRight
-                      className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                      aria-hidden
-                    />
-                  </Link>
-                ) : (
-                  <div className="flex min-h-14 items-center gap-3 py-2 text-muted">
-                    <span className="flex-1">{t.title}</span>
-                    <span className="shrink-0 text-[0.9375rem]">Not built yet</span>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+      <div className={searching ? "mt-4 flex flex-wrap items-center gap-x-4 gap-y-2" : "sr-only"}>
+        <p role="status" className="text-muted">
+          {none
+            ? `No topic matches “${query.trim()}”. These are ready to practise.`
+            : `${found.length} ${found.length === 1 ? "topic" : "topics"}`}
+        </p>
+        {none && (
+          <Button variant="secondary" onClick={() => setQuery("")}>
+            Clear search
+          </Button>
+        )}
+      </div>
+
+      {ready.length > 0 && (
+        <section className="mt-9" aria-labelledby="ready-title">
+          <h2 id="ready-title" className="text-2xl font-semibold">Ready now</h2>
+          {bySection(ready).map((s) => (
+            <div key={s.id} id={s.id} className="mt-4">
+              <h3 className="text-[0.9375rem] font-medium tracking-normal text-muted">{s.title}</h3>
+              <ul className="grid gap-x-10 sm:grid-cols-2">
+                {s.topics.map((t) => (
+                  <li key={t.slug} className="border-b border-line">
+                    <Link href={`/topics/${t.slug}`} className="group flex min-h-16 items-center gap-3 py-2">
+                      <span className="flex-1 text-lg font-semibold">{t.title}</span>
+                      <span className="text-[0.9375rem] text-muted tabular-nums">{describe(t.ready!, attempts)}</span>
+                      <ArrowRight
+                        className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
-      ))}
+      )}
+
+      {later.length > 0 && (
+        <section className="mt-12" aria-labelledby="later-title">
+          <h2 id="later-title" className="text-2xl font-semibold">Coming later</h2>
+          <div className="mt-4 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+            {bySection(later).map((s) => (
+              <div key={s.id}>
+                <h3 className="font-semibold tracking-normal">{s.title}</h3>
+                <ul className="mt-2 grid gap-1.5 text-muted">
+                  {s.topics.map((t) => (
+                    <li key={t.slug}>{t.title}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }

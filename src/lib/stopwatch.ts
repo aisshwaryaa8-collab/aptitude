@@ -1,7 +1,8 @@
 /** Counts time on one question. It can be paused while the tab is hidden. */
 export class Stopwatch {
-  private banked = 0;
   private since: number | null = null;
+
+  constructor(private banked = 0) {}
 
   start() {
     this.since ??= performance.now();

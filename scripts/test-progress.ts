@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import { mergeAttempts, parseExport, serialise, type Attempt, type Result } from "../src/lib/progress";
 import * as stats from "../src/lib/stats";
+import { focusSet, newSet, nextOpen, resumeSet, shuffled } from "../src/lib/open-set";
+import { search } from "../src/lib/search";
 import type { Level } from "../src/lib/types";
 
 const topic = (slug: string): stats.CatalogueTopic => ({
@@ -12,6 +14,8 @@ const topic = (slug: string): stats.CatalogueTopic => ({
   ),
 });
 const A = topic("a"), B = topic("b"), topics = [A, B];
+
+const easy = [1, 2, 3, 4, 5].map((n) => ({ id: `a-e${n}`, topic: "a", answer: n % 4 }));
 
 let clock = 1_000_000;
 const levels: Record<string, Level> = { e: "easy", m: "medium", h: "hard" };
@@ -81,7 +85,54 @@ const tests: Record<string, () => void> = {
     assert.equal(stats.nextUp(topics, [...allB, ...A.questions.map((q) => at(q.id, "right"))]), null);
   },
   "level progress counts different questions"() {
-    assert.deepEqual(stats.levelDone(A, "easy", [at("a-e1", "wrong"), at("a-e1", "right"), at("a-e2", "skipped")]), { done: 1, total: 5 });
+    assert.deepEqual(stats.levelDone(A, "easy", [at("a-e1", "wrong"), at("a-e1", "right"), at("a-e2", "skipped")]), { done: 1, skipped: 1, total: 5 });
+  },
+  "skipped questions count as seen everywhere"() {
+    const log = [at("a-e1", "right"), at("a-e2", "skipped")];
+    assert.equal(stats.nextInTopic(A, log)!.position, 3);
+    assert.equal(stats.nextUp(topics, log)!.position, 3);
+  },
+  "continuing fills in earlier answers and asks only unseen questions"() {
+    const s = resumeSet(easy, "Easy", [at("a-e1", "right"), at("a-e2", "skipped"), at("a-e4", "wrong")]);
+    assert.deepEqual([s.questions.length, s.answers.length, s.index], [5, 3, 2]);
+    const later = { ...s, answers: [...s.answers, { q: "a-e3", picked: 0, result: "right" as const, ms: 1 }] };
+    assert.equal(nextOpen(later), 4);
+  },
+  "continuing a finished level starts it over"() {
+    const s = resumeSet(easy, "Easy", easy.map((q) => at(q.id, "right")));
+    assert.deepEqual([s.answers.length, s.index], [0, 0]);
+  },
+  "practising a weak level starts with the missed questions"() {
+    const s = focusSet(easy, "Easy", [at("a-e1", "right"), at("a-e4", "wrong"), at("a-e2", "right"), at("a-e3", "right")]);
+    assert.deepEqual(s.questions.map((q) => q.id), ["a-e4", "a-e5"]);
+    assert.equal(focusSet(easy, "Easy", easy.map((q) => at(q.id, "right"))).questions.length, 5);
+  },
+  "options keep their order at first and move on every repeat"() {
+    assert.deepEqual(newSet(easy, "Easy", []).questions[0].order, [0, 1, 2, 3]);
+    let last = [0, 1, 2, 3];
+    for (let i = 0; i < 2000; i++) {
+      const answer = i % 4, next = shuffled(answer, last);
+      assert.deepEqual([...next].sort(), [0, 1, 2, 3]);
+      assert.notEqual(next.indexOf(answer), last.indexOf(answer));
+      last = next;
+    }
+  },
+  "last time needs every question to have been tried"() {
+    const log = [at("a-e1", "right", 20), at("a-e2", "wrong", 40)];
+    const now = clock + 1;
+    assert.equal(stats.previousResult(["a-e1", "a-e2", "a-e3"], log, now), null);
+    const p = stats.previousResult(["a-e1", "a-e2"], [...log, at("a-e2", "right", 5)], now)!;
+    assert.deepEqual([p.right, p.summary!.avgMs], [1, 30_000]);
+  },
+  "search forgives spelling only when nothing matches exactly"() {
+    const names = ["Percentages percent maths", "Permutations & Combinations maths", "Time & Work maths", "Blood Relations logic"];
+    const find = (q: string) => search(names, q, (x) => x).map((x) => x.split(" ")[0]);
+    assert.deepEqual(find("percentges"), ["Percentages"]);
+    assert.deepEqual(find("per"), ["Percentages", "Permutations"]);
+    assert.deepEqual(find("maths").length, 3);
+    assert.deepEqual(find("tme work"), []); // Short words must be exact.
+    assert.deepEqual(find("blod relation"), ["Blood"]);
+    assert.deepEqual(find("zebra"), []);
   },
   "export then import gives back the same answers"() {
     const log = [at("a-e1", "wrong"), at("a-m2", "right")];

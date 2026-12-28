@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { findTopic, readyTopics } from "@content/index";
 import { LevelList } from "@/components/level-list";
 import { Rich } from "@/components/rich";
-import { ButtonLink, Card } from "@/components/ui";
+import { SectionNav } from "@/components/section-nav";
+import { TopicStart } from "@/components/topic-start";
+import { Card } from "@/components/ui";
+import { anchor } from "@/lib/anchor";
 import { catalogue } from "@/lib/catalogue";
 import { math } from "@/lib/rich";
 
@@ -30,6 +33,7 @@ export default async function TopicPage({ params }: Props) {
   const entry = findTopic((await params).slug);
   if (!entry) notFound();
   const { topic, title, slug } = entry;
+  const mine = catalogue.find((c) => c.slug === slug)!;
 
   return (
     <>
@@ -37,38 +41,20 @@ export default async function TopicPage({ params }: Props) {
         <div className="mx-auto max-w-6xl">
           <h1 className="text-4xl font-semibold sm:text-5xl">{title}</h1>
           <p className="mt-4 max-w-[24rem] text-lg leading-relaxed">{topic.summary}</p>
-          <ButtonLink variant="onMesh" className="mt-7" href={`/topics/${slug}/practice/easy`}>
-            Practise <ArrowRight className="size-5" aria-hidden />
-          </ButtonLink>
+          <TopicStart topic={mine} />
         </div>
       </div>
 
       <div className="px-4 pb-20 sm:px-6">
       <div className="mx-auto -mt-14 grid max-w-6xl gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
-        <nav
-          aria-label="On this page"
-          className="rounded-card bg-surface p-3 shadow-lift lg:sticky lg:top-24 lg:self-start"
-        >
-          <ul className="flex flex-wrap lg:flex-col">
-            {parts.map((p) => (
-              <li key={p.id}>
-                <a
-                  href={`#${p.id}`}
-                  className="flex min-h-11 items-center rounded-full px-4 font-medium transition-colors hover:bg-sunken"
-                >
-                  {p.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <SectionNav parts={parts} />
 
-        <div className="grid min-w-0 gap-6">
+        <div className="grid min-w-0 gap-6 max-lg:[&_[id]]:scroll-mt-14">
           <Card id="concept" aria-labelledby="concept-title">
             <h2 id="concept-title" className="text-3xl font-semibold">Concept</h2>
             <div className="mt-6 grid max-w-[68ch] gap-8">
               {topic.concept.map((c) => (
-                <div key={c.title}>
+                <div key={c.title} id={anchor(c.title)}>
                   <h3 className="text-xl font-semibold">{c.title}</h3>
                   {c.body.map((b) => (
                     <Rich key={b} text={b} className="mt-2.5" />
@@ -94,7 +80,7 @@ export default async function TopicPage({ params }: Props) {
             <h2 id="formulas-title" className="text-3xl font-semibold">Formulas</h2>
             <dl className="mt-4 divide-y divide-line">
               {topic.formulas.map((f) => (
-                <div key={f.name} className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center">
+                <div key={f.name} id={anchor(f.name)} className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center">
                   <dt>
                     <span className="block font-semibold">{f.name}</span>
                     <span className="block text-[0.9375rem] text-muted">{f.note}</span>
@@ -120,7 +106,7 @@ export default async function TopicPage({ params }: Props) {
             <h2 id="shortcuts-title" className="text-3xl font-semibold">Shortcuts</h2>
             <div className="mt-4 divide-y divide-line">
               {topic.shortcuts.map((s) => (
-                <div key={s.name} className="grid gap-2.5 py-6 last:pb-0 *:max-w-[68ch]">
+                <div key={s.name} id={anchor(s.name)} className="grid gap-2.5 py-6 last:pb-0 *:max-w-[68ch]">
                   <h3 className="text-xl font-semibold">{s.name}</h3>
                   <Rich text={s.how} />
                   <Rich text={`**Example.** ${s.example}`} />
@@ -153,7 +139,7 @@ export default async function TopicPage({ params }: Props) {
             <p className="mt-3 max-w-[60ch] text-muted">
               Every answer here was worked out a second time by code before it was published.
             </p>
-            <LevelList topic={catalogue.find((c) => c.slug === slug)!} />
+            <LevelList topic={mine} />
           </Card>
         </div>
       </div>

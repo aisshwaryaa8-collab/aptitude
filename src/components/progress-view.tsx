@@ -8,6 +8,7 @@ import {
   allTopicStats,
   duration,
   percent,
+  practiceHref,
   retryList,
   summarise,
   WEAK,
@@ -16,6 +17,7 @@ import {
   type CatalogueTopic,
   type TopicStats,
 } from "@/lib/stats";
+import { LEVELS } from "@/lib/types";
 import { useProgress } from "@/lib/use-progress";
 import { useQuestions } from "@/lib/use-questions";
 import { Button, ButtonLink, Card, Html } from "./ui";
@@ -97,8 +99,7 @@ export function ProgressView({ topics }: { topics: CatalogueTopic[] }) {
         )}
       </Card>
 
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <div className="grid gap-6">
+      <div className="grid items-start gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
         <Card aria-labelledby="weak">
           <h2 id="weak" className="text-2xl font-semibold">Weak areas</h2>
           {weak.length ? (
@@ -110,9 +111,8 @@ export function ProgressView({ topics }: { topics: CatalogueTopic[] }) {
             </p>
           )}
         </Card>
-        <Transfer attempts={attempts} />
-        </div>
         <RetryCard retry={retry} topics={topics} />
+        <Transfer attempts={attempts} />
       </div>
     </div>
   );
@@ -128,7 +128,9 @@ const Cell = ({ label, value }: { label: string; value: string }) => (
 export function WeakList({ weak, attempts }: { weak: TopicStats[]; attempts: Attempt[] }) {
   return (
     <ul className="mt-2 divide-y divide-line">
-      {weak.map((s) => (
+      {weak.map((s) => {
+        const level = weakestLevel(s.topic.slug, attempts);
+        return (
         <li key={s.topic.slug} className="flex items-center gap-4 py-3.5 last:pb-0">
           <span className="min-w-0 flex-1">
             <span className="block font-semibold">{s.topic.title}</span>
@@ -138,13 +140,15 @@ export function WeakList({ weak, attempts }: { weak: TopicStats[]; attempts: Att
           </span>
           <ButtonLink
             variant="secondary"
-            href={`/topics/${s.topic.slug}/practice/${weakestLevel(s.topic.slug, attempts)}`}
-            aria-label={`Practise ${s.topic.title}`}
+            href={practiceHref(s.topic.slug, level, "focus")}
+            aria-label={`Practise ${s.topic.title}, ${level}`}
+            className="shrink-0"
           >
-            Practise
+            Practise {LEVELS.find((l) => l.id === level)!.label}
           </ButtonLink>
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }
@@ -155,7 +159,7 @@ function RetryCard({ retry, topics }: { retry: Attempt[]; topics: CatalogueTopic
   const { questions, failed } = useQuestions(retry.map((a) => a.topic));
   const title = (slug: string) => topics.find((t) => t.slug === slug)?.title;
   return (
-    <Card id="retry" aria-labelledby="retry-title">
+    <Card id="retry" aria-labelledby="retry-title" className="lg:row-span-2">
       <div className="flex min-h-12 items-center justify-between gap-4">
         <h2 id="retry-title" className="text-2xl font-semibold tabular-nums">
           Retry list{retry.length > 0 && ` (${retry.length})`}
@@ -235,7 +239,7 @@ function Transfer({ attempts }: { attempts: Attempt[] }) {
         it to another device. Importing adds to what is here and never removes anything.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Button onClick={save} disabled={attempts.length === 0}>
+        <Button variant="secondary" onClick={save} disabled={attempts.length === 0}>
           <Download className="size-5" aria-hidden /> Export progress
         </Button>
         <Button variant="secondary" onClick={() => file.current?.click()}>

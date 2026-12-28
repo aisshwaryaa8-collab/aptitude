@@ -12,7 +12,13 @@ export type TopicEntry = {
   topic?: Topic;
 };
 
-export type Section = { id: SectionId; title: string; topics: TopicEntry[] };
+export type Section = {
+  id: SectionId;
+  title: string;
+  /** Other words people may search for. */
+  aliases: string[];
+  topics: TopicEntry[];
+};
 
 const t = (slug: string, title: string, aliases: string[] = [], topic?: Topic): TopicEntry => ({
   slug,
@@ -25,6 +31,7 @@ export const sections: Section[] = [
   {
     id: "quantitative",
     title: "Quantitative",
+    aliases: ["maths", "mathematics", "quants", "numerical"],
     topics: [
       t("percentages", "Percentages", ["percent", "per cent", "percentage change"], percentages),
       t("profit-loss-discount", "Profit, Loss & Discount", ["p&l", "marked price", "cost price"]),
@@ -42,6 +49,7 @@ export const sections: Section[] = [
   {
     id: "logical",
     title: "Logical Reasoning",
+    aliases: ["logic"],
     topics: [
       t("series", "Number & Letter Series", ["sequence", "missing number"]),
       t("coding-decoding", "Coding-Decoding", ["cipher"]),
@@ -55,6 +63,7 @@ export const sections: Section[] = [
   {
     id: "verbal",
     title: "Verbal",
+    aliases: ["english"],
     topics: [
       t("reading-comprehension", "Reading Comprehension", ["rc", "passage"]),
       t("error-spotting", "Error Spotting & Correction", ["grammar", "sentence correction"]),
@@ -65,6 +74,7 @@ export const sections: Section[] = [
   {
     id: "pseudocode",
     title: "Pseudocode",
+    aliases: ["programming", "coding"],
     topics: [
       t("pseudocode-loops", "Operators, Conditions & Loops", ["output tracing", "bitwise"]),
       t("pseudocode-functions", "Functions, Recursion & Arrays", ["recursion"]),

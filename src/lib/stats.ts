@@ -78,38 +78,66 @@ export function weakestLevel(slug: string, attempts: Attempt[]): Level {
   return levels[0]?.level ?? "easy";
 }
 
+export function latestAttempts(attempts: Attempt[]) {
+  const latest = new Map<string, Attempt>();
+  for (const a of attempts) latest.set(a.q, a);
+  return latest;
+}
+
 /** Questions whose latest attempt was wrong or skipped, longest-waiting first. */
 export function retryList(topics: CatalogueTopic[], attempts: Attempt[]): Attempt[] {
   const known = new Set(topics.flatMap((t) => t.questions.map((q) => q.id)));
-  const latest = new Map<string, Attempt>();
-  for (const a of attempts) if (known.has(a.q)) latest.set(a.q, a);
-  return [...latest.values()].filter((a) => a.result !== "right").sort((a, b) => a.at - b.at);
+  return [...latestAttempts(attempts).values()]
+    .filter((a) => known.has(a.q) && a.result !== "right")
+    .sort((a, b) => a.at - b.at);
 }
 
+/** `done` were answered at least once, `skipped` were only ever skipped. */
 export function levelDone(topic: CatalogueTopic, level: Level, attempts: Attempt[]) {
-  const seen = new Set(attempts.filter((a) => a.topic === topic.slug && a.result !== "skipped").map((a) => a.q));
+  const seen = new Set(attempts.map((a) => a.q));
+  const answered = new Set(attempts.filter((a) => a.result !== "skipped").map((a) => a.q));
   const questions = topic.questions.filter((q) => q.level === level);
-  return { done: questions.filter((q) => seen.has(q.id)).length, total: questions.length };
+  const done = questions.filter((q) => answered.has(q.id)).length;
+  return { done, skipped: questions.filter((q) => seen.has(q.id)).length - done, total: questions.length };
 }
 
 export type NextUp = { topic: CatalogueTopic; level: Level; position: number; total: number };
 
 /**
- * Where "Continue" goes: the first question not seen yet in the latest topic,
- * then in the following topics. Null when every question has been seen.
+ * The one rule for what comes next in a topic, used everywhere: the first
+ * question not seen yet. Skipped ones count as seen; they wait in the retry list.
  */
-export function nextUp(topics: CatalogueTopic[], attempts: Attempt[]): NextUp | null {
+export function nextInTopic(topic: CatalogueTopic, attempts: Attempt[]): NextUp | null {
   const seen = new Set(attempts.map((a) => a.q));
+  for (const level of LEVEL_ORDER) {
+    const questions = topic.questions.filter((q) => q.level === level);
+    const i = questions.findIndex((q) => !seen.has(q.id));
+    if (i >= 0) return { topic, level, position: i + 1, total: questions.length };
+  }
+  return null;
+}
+
+/** Where "Continue" goes: the latest topic first, then the following ones. Null when all are seen. */
+export function nextUp(topics: CatalogueTopic[], attempts: Attempt[]): NextUp | null {
   const last = attempts.findLast((a) => topics.some((t) => t.slug === a.topic));
   const start = Math.max(0, topics.findIndex((t) => t.slug === last?.topic));
   for (const topic of [...topics.slice(start), ...topics.slice(0, start)]) {
-    for (const level of LEVEL_ORDER) {
-      const questions = topic.questions.filter((q) => q.level === level);
-      const i = questions.findIndex((q) => !seen.has(q.id));
-      if (i >= 0) return { topic, level, position: i + 1, total: questions.length };
-    }
+    const next = nextInTopic(topic, attempts);
+    if (next) return next;
   }
   return null;
+}
+
+/** `continue` picks up unseen questions, `focus` starts with the missed ones. */
+export const practiceHref = (slug: string, level: Level, mode?: "continue" | "focus") =>
+  `/topics/${slug}/practice/${level}${mode ? `?${mode}=1` : ""}`;
+
+/** The previous result on exactly these questions, or null if any was never tried before. */
+export function previousResult(ids: string[], attempts: Attempt[], before: number) {
+  const latest = latestAttempts(attempts.filter((a) => a.at < before));
+  const mine = ids.flatMap((id) => latest.get(id) ?? []);
+  if (mine.length < ids.length) return null;
+  return { right: mine.filter((a) => a.result === "right").length, summary: summarise(mine) };
 }
 
 export const percent = (x: number) => `${Math.round(x * 100)}%`;

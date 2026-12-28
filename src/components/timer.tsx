@@ -22,7 +22,7 @@ export function Timer({
   finalMs: number | null;
   show: boolean;
 }) {
-  const [live, setLive] = useState(0);
+  const [live, setLive] = useState(() => stopwatch.read());
   const running = finalMs === null && show;
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export function Timer({
     <div className="glass flex h-12 shrink-0 items-center rounded-full pl-5 pr-0.5 text-ink shadow-lift">
       {show ? (
         <>
-          <span role="timer" className={`text-lg font-semibold tabular-nums ${over ? "text-wrong" : ""}`}>
+          <span role="timer" className={`text-lg font-semibold tabular-nums ${over ? "text-wrong-on-glass" : ""}`}>
             {finalMs !== null ? clock(finalMs) : over ? `+${clock(elapsed - target)}` : clock(left)}
           </span>
           <span className="ml-1.5 text-[0.9375rem]">{finalMs !== null ? "taken" : over ? "over" : "left"}</span>
