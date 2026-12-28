@@ -14,7 +14,7 @@ const file = new URL("./verify/reviews.json", import.meta.url);
 const reviews = JSON.parse(readFileSync(file, "utf8"));
 const key = process.env.GEMINI_API_KEY;
 if (!key) throw new Error("GEMINI_API_KEY is not set");
-const models = (process.env.REVIEW_MODELS ?? "gemini-4-hydrogen,gemini-3-flash-preview,gemini-3.5-flash-lite").split(",");
+const models = (process.env.REVIEW_MODELS || "gemini-4-hydrogen,gemini-3-flash-preview,gemini-3.5-flash-lite").split(",");
 
 const schema = z.object({
   answers: z.array(z.object({ id: z.string(), best: z.number().int(), alsoDefensible: z.array(z.number().int()), problem: z.string() })),
