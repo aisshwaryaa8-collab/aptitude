@@ -1,5 +1,7 @@
 # Aptitude
 
+https://github.com/user-attachments/assets/aec21863-4246-4ef4-a7bb-d62926b86a84
+
 A practice site for the aptitude rounds in Indian fresher placement tests. Read a short lesson, practise at three levels, and see where you are slow or often wrong.
 
 It has 24 built-in topics with 15 questions each (5 easy, 5 medium, 5 hard):
